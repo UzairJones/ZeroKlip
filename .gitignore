@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# Data: never commit the database, attachments, backups or the encryption key
+backend/data/
+*.db
+*.db-wal
+*.db-shm
+data.key
+backups/
+*.env
+.env*
+
+# Node
+frontend/node_modules/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,211 @@
+"""Seed data: chart of accounts, VAT codes, currencies, pay items, asset categories.
+
+The chart suits a South African (Pty) Ltd that sells software and cloud
+services, reported under IFRS for SMEs. Accounts with a system key are control
+accounts the posting engine relies on; they can be renamed but not deleted.
+"""
+from __future__ import annotations
+
+from decimal import Decimal
+
+# (code, vat201 field, name, rate, direction, tax_only, claimable, description)
+TAX_CODES = [
+    ("S15", "1", "Standard rate 15%", "15", "OUTPUT", False, True,
+     "Standard-rated local sales. VAT201 field 1 (consideration incl. VAT) and field 4 (VAT)."),
+    ("SC15", "1A", "Standard rate 15% - capital goods", "15", "OUTPUT", False, True,
+     "Sale of capital goods/services, e.g. disposal of an asset. Fields 1A and 4A."),
+    ("Z0", "2", "Zero rate (incl. exported services)", "0", "OUTPUT", False, True,
+     "Zero-rated supplies other than exported goods, e.g. services to non-residents (s11(2)). Field 2."),
+    ("ZX0", "2A", "Zero rate - exported goods", "0", "OUTPUT", False, True,
+     "Goods exported from South Africa (customs documents required). Field 2A."),
+    ("E", "3", "Exempt / non-supply", "0", "OUTPUT", False, True,
+     "Exempt supplies (e.g. interest received) and non-supplies. Field 3."),
+    ("BDR", "12", "Bad debt recovered (output 15%)", "15", "OUTPUT", False, True,
+     "Recovery of a debt previously written off: VAT is declared again in field 12."),
+    ("ADJO", "12", "Output tax adjustment (VAT only)", "15", "OUTPUT", True, True,
+     "Other output tax adjustments, e.g. debit notes issued. Line amount is the VAT itself. Field 12."),
+    ("CIUO", "10", "Change in use - output 15%", "15", "OUTPUT", False, True,
+     "Goods/services bought for taxable use and applied to private or exempt use. Fields 10 and 11."),
+    ("IMS", "12", "Imported services 15%", "15", "OUTPUT", False, True,
+     "VAT payable on imported services used for non-taxable purposes (s7(1)(c)). Field 12."),
+    ("P15", "15", "Standard rate purchases 15%", "15", "INPUT", False, True,
+     "Standard-rated purchases (not capital). Claim needs a valid tax invoice. Field 15."),
+    ("PC15", "14", "Capital goods purchases 15%", "15", "INPUT", False, True,
+     "Capital goods and services bought (computers, furniture, vehicles...). Field 14."),
+    ("PIM", "15A", "Import VAT - goods (customs)", "15", "INPUT", False, True,
+     "VAT paid to SARS Customs on imported goods (SAD500/customs release). Field 15A."),
+    ("PIMC", "14A", "Import VAT - capital goods (customs)", "15", "INPUT", False, True,
+     "VAT paid to SARS Customs on imported capital goods. Field 14A."),
+    ("PZ0", None, "Zero-rated purchases", "0", "INPUT", False, True,
+     "Zero-rated purchases, e.g. fuel, municipal property rates, international travel. No input VAT."),
+    ("PE", None, "Exempt / no VAT purchases", "0", "INPUT", False, True,
+     "Purchases with no VAT: exempt supplies (interest, life cover) or non-vendors."),
+    ("PNC15", None, "VAT not claimable (s17(2))", "15", "INPUT", False, False,
+     "VAT charged but input tax is denied: entertainment, passenger vehicles, club fees. VAT is part of the cost."),
+    ("ADJI", "18", "Input tax adjustment (VAT only)", "15", "INPUT", True, True,
+     "Other input tax adjustments, e.g. debit notes received. Line amount is the VAT itself. Field 18."),
+    ("CIUI", "16", "Change in use - input 15%", "15", "INPUT", False, True,
+     "Goods/services applied to taxable use after a non-taxable use. Field 16."),
+]
+
+# (code, name, type, sub_type, system_key, default tax code, tax_non_deductible)
+ACCOUNTS = [
+    # Assets
+    ("1000", "Bank - Business current account", "ASSET", "BANK", None, None, False),
+    ("1010", "Bank - Call/savings account", "ASSET", "BANK", None, None, False),
+    ("1050", "Petty cash", "ASSET", "BANK", None, None, False),
+    ("1100", "Trade receivables (customer control)", "ASSET", "RECEIVABLE", "AR_CONTROL", None, False),
+    ("1150", "Deposits and other receivables", "ASSET", "CURRENT_ASSET", None, None, False),
+    ("1160", "Prepaid expenses", "ASSET", "CURRENT_ASSET", None, None, False),
+    ("1200", "Inventory", "ASSET", "INVENTORY", "INVENTORY", None, False),
+    ("1300", "Loans to directors and shareholders", "ASSET", "LOAN_RECEIVABLE", None, None, False),
+    ("1450", "SARS - provisional tax paid", "ASSET", "TAX_ASSET", "PROVISIONAL_TAX", None, False),
+    ("1500", "Computer equipment - cost", "ASSET", "FIXED_ASSET", None, None, False),
+    ("1505", "Computer equipment - accumulated depreciation", "ASSET", "ACCUMULATED_DEPRECIATION", None, None, False),
+    ("1510", "Office furniture and fittings - cost", "ASSET", "FIXED_ASSET", None, None, False),
+    ("1515", "Office furniture and fittings - accumulated depreciation", "ASSET", "ACCUMULATED_DEPRECIATION", None, None, False),
+    ("1520", "Office equipment - cost", "ASSET", "FIXED_ASSET", None, None, False),
+    ("1525", "Office equipment - accumulated depreciation", "ASSET", "ACCUMULATED_DEPRECIATION", None, None, False),
+    ("1530", "Motor vehicles - cost", "ASSET", "FIXED_ASSET", None, None, False),
+    ("1535", "Motor vehicles - accumulated depreciation", "ASSET", "ACCUMULATED_DEPRECIATION", None, None, False),
+    ("1540", "Leasehold improvements - cost", "ASSET", "FIXED_ASSET", None, None, False),
+    ("1545", "Leasehold improvements - accumulated depreciation", "ASSET", "ACCUMULATED_DEPRECIATION", None, None, False),
+    ("1550", "Computer software - cost", "ASSET", "FIXED_ASSET", None, None, False),
+    ("1555", "Computer software - accumulated amortisation", "ASSET", "ACCUMULATED_DEPRECIATION", None, None, False),
+    ("1700", "Deferred tax asset", "ASSET", "NON_CURRENT_ASSET", None, None, False),
+    # Liabilities
+    ("2000", "Trade payables (supplier control)", "LIABILITY", "PAYABLE", "AP_CONTROL", None, False),
+    ("2050", "Accrued expenses", "LIABILITY", "CURRENT_LIABILITY", None, None, False),
+    ("2060", "Company credit card", "LIABILITY", "CREDIT_CARD", None, None, False),
+    ("2100", "Salaries payable (net pay)", "LIABILITY", "PAYROLL_LIABILITY", "SALARIES_PAYABLE", None, False),
+    ("2110", "PAYE payable", "LIABILITY", "PAYROLL_LIABILITY", "PAYE_PAYABLE", None, False),
+    ("2120", "UIF payable", "LIABILITY", "PAYROLL_LIABILITY", "UIF_PAYABLE", None, False),
+    ("2130", "SDL payable", "LIABILITY", "PAYROLL_LIABILITY", "SDL_PAYABLE", None, False),
+    ("2140", "Retirement fund contributions payable", "LIABILITY", "PAYROLL_LIABILITY", "PENSION_PAYABLE", None, False),
+    ("2150", "Medical aid contributions payable", "LIABILITY", "PAYROLL_LIABILITY", "MEDICAL_PAYABLE", None, False),
+    ("2160", "Other payroll deductions payable", "LIABILITY", "PAYROLL_LIABILITY", "DEDUCTIONS_PAYABLE", None, False),
+    ("2200", "VAT output", "LIABILITY", "VAT", "VAT_OUTPUT", None, False),
+    ("2210", "VAT input", "LIABILITY", "VAT", "VAT_INPUT", None, False),
+    ("2220", "VAT control (SARS)", "LIABILITY", "VAT", "VAT_CONTROL", None, False),
+    ("2300", "Income tax payable", "LIABILITY", "TAX_LIABILITY", "INCOME_TAX_PAYABLE", None, False),
+    ("2310", "Dividends tax payable", "LIABILITY", "TAX_LIABILITY", None, None, False),
+    ("2400", "Income received in advance (deferred revenue)", "LIABILITY", "CURRENT_LIABILITY", None, None, False),
+    ("2600", "Bank loan", "LIABILITY", "NON_CURRENT_LIABILITY", None, None, False),
+    ("2650", "Loan from director/shareholder", "LIABILITY", "NON_CURRENT_LIABILITY", None, None, False),
+    ("2700", "Deferred tax liability", "LIABILITY", "NON_CURRENT_LIABILITY", None, None, False),
+    # Equity
+    ("3000", "Share capital", "EQUITY", "SHARE_CAPITAL", None, None, False),
+    ("3100", "Retained earnings", "EQUITY", "RETAINED_EARNINGS", "RETAINED_EARNINGS", None, False),
+    ("3200", "Dividends declared", "EQUITY", "DIVIDENDS", None, None, False),
+    ("3900", "Opening balance suspense", "EQUITY", "OTHER_EQUITY", "OPENING_BALANCE", None, False),
+    # Income
+    ("4000", "Sales - software subscriptions", "INCOME", "SALES", None, "S15", False),
+    ("4010", "Sales - professional services", "INCOME", "SALES", None, "S15", False),
+    ("4020", "Sales - goods and hardware", "INCOME", "SALES", None, "S15", False),
+    ("4500", "Interest received", "INCOME", "OTHER_INCOME", "INTEREST_INCOME", "E", False),
+    ("4520", "Foreign exchange gains/(losses) - realised", "INCOME", "OTHER_INCOME", "FX_REALISED", None, False),
+    ("4525", "Foreign exchange gains/(losses) - unrealised", "INCOME", "OTHER_INCOME", "FX_UNREALISED", None, False),
+    ("4600", "Profit/(loss) on disposal of assets", "INCOME", "OTHER_INCOME", "ASSET_DISPOSAL", "SC15", False),
+    ("4700", "Sundry income", "INCOME", "OTHER_INCOME", None, "S15", False),
+    ("4800", "Employment tax incentive (ETI)", "INCOME", "OTHER_INCOME", "ETI_INCOME", None, False),
+    # Cost of sales
+    ("5000", "Cost of sales - goods", "EXPENSE", "COST_OF_SALES", "COST_OF_SALES", None, False),
+    ("5010", "Cloud hosting and infrastructure", "EXPENSE", "COST_OF_SALES", None, "P15", False),
+    ("5020", "Third-party licences resold", "EXPENSE", "COST_OF_SALES", None, "P15", False),
+    ("5050", "Stock adjustments and write-offs", "EXPENSE", "COST_OF_SALES", "STOCK_ADJUSTMENT", None, False),
+    # Operating expenses
+    ("6000", "Accounting and audit fees", "EXPENSE", "OPERATING_EXPENSE", None, "P15", False),
+    ("6010", "Advertising and marketing", "EXPENSE", "OPERATING_EXPENSE", None, "P15", False),
+    ("6020", "Bank charges", "EXPENSE", "OPERATING_EXPENSE", "BANK_CHARGES", "P15", False),
+    ("6030", "Computer expenses and software subscriptions", "EXPENSE", "OPERATING_EXPENSE", None, "P15", False),
+    ("6040", "Consulting and professional fees", "EXPENSE", "OPERATING_EXPENSE", None, "P15", False),
+    ("6050", "Courier and postage", "EXPENSE", "OPERATING_EXPENSE", None, "P15", False),
+    ("6060", "Depreciation and amortisation", "EXPENSE", "DEPRECIATION", "DEPRECIATION", None, False),
+    ("6070", "Entertainment", "EXPENSE", "OPERATING_EXPENSE", None, "PNC15", False),
+    ("6080", "Insurance", "EXPENSE", "OPERATING_EXPENSE", None, "P15", False),
+    ("6090", "Internet and telephone", "EXPENSE", "OPERATING_EXPENSE", None, "P15", False),
+    ("6100", "Legal fees", "EXPENSE", "OPERATING_EXPENSE", None, "P15", False),
+    ("6110", "Licences, registrations and CIPC fees", "EXPENSE", "OPERATING_EXPENSE", None, "PE", False),
+    ("6120", "Motor vehicle expenses", "EXPENSE", "OPERATING_EXPENSE", None, "P15", False),
+    ("6130", "Office expenses and stationery", "EXPENSE", "OPERATING_EXPENSE", None, "P15", False),
+    ("6140", "Rent - office premises", "EXPENSE", "OPERATING_EXPENSE", None, "P15", False),
+    ("6150", "Repairs and maintenance", "EXPENSE", "OPERATING_EXPENSE", None, "P15", False),
+    ("6160", "Salaries and wages", "EXPENSE", "OPERATING_EXPENSE", "SALARIES_EXPENSE", None, False),
+    ("6170", "Employer UIF contributions", "EXPENSE", "OPERATING_EXPENSE", "UIF_EXPENSE", None, False),
+    ("6175", "Skills development levy", "EXPENSE", "OPERATING_EXPENSE", "SDL_EXPENSE", None, False),
+    ("6180", "Employer pension and medical contributions", "EXPENSE", "OPERATING_EXPENSE", "EMPLOYER_CONTRIB_EXPENSE", None, False),
+    ("6190", "Staff training and welfare", "EXPENSE", "OPERATING_EXPENSE", None, "P15", False),
+    ("6200", "Subscriptions and memberships", "EXPENSE", "OPERATING_EXPENSE", None, "P15", False),
+    ("6210", "Travel - local", "EXPENSE", "OPERATING_EXPENSE", None, "P15", False),
+    ("6220", "Travel - international", "EXPENSE", "OPERATING_EXPENSE", None, "PZ0", False),
+    ("6230", "Water and electricity (municipal)", "EXPENSE", "OPERATING_EXPENSE", None, "P15", False),
+    ("6240", "Municipal property rates", "EXPENSE", "OPERATING_EXPENSE", None, "PZ0", False),
+    ("6250", "Security and alarm monitoring", "EXPENSE", "OPERATING_EXPENSE", None, "P15", False),
+    ("6260", "Bad debts", "EXPENSE", "OPERATING_EXPENSE", "BAD_DEBTS", None, False),
+    ("6270", "Donations", "EXPENSE", "OPERATING_EXPENSE", None, None, True),
+    ("6280", "Fines and penalties", "EXPENSE", "OPERATING_EXPENSE", None, None, True),
+    ("6290", "Backup power (UPS, inverter, generator fuel)", "EXPENSE", "OPERATING_EXPENSE", None, "P15", False),
+    ("6300", "General expenses", "EXPENSE", "OPERATING_EXPENSE", None, "P15", False),
+    ("6900", "Rounding differences", "EXPENSE", "OPERATING_EXPENSE", "ROUNDING", None, False),
+    ("7000", "Interest paid", "EXPENSE", "FINANCE_COST", "INTEREST_EXPENSE", "PE", False),
+    ("8000", "Income tax expense", "EXPENSE", "INCOME_TAX", "INCOME_TAX_EXPENSE", None, True),
+]
+
+CURRENCIES = [
+    ("ZAR", "South African rand", "R"),
+    ("USD", "US dollar", "$"),
+    ("EUR", "Euro", "€"),
+    ("GBP", "Pound sterling", "£"),
+    ("AUD", "Australian dollar", "A$"),
+    ("CAD", "Canadian dollar", "C$"),
+    ("CHF", "Swiss franc", "CHF"),
+    ("CNY", "Chinese yuan", "¥"),
+    ("JPY", "Japanese yen", "¥"),
+    ("INR", "Indian rupee", "₹"),
+    ("AED", "UAE dirham", "AED"),
+    ("BWP", "Botswana pula", "P"),
+    ("NAD", "Namibian dollar", "N$"),
+    ("KES", "Kenyan shilling", "KSh"),
+    ("MUR", "Mauritian rupee", "Rs"),
+]
+
+# (code, name, kind, sars code, taxable %, uif, sdl, retirement, medical, annual, expense/asset key, liability key)
+PAY_ITEMS = [
+    ("BASIC", "Basic salary", "EARNING", "3601", "100", True, True, False, False, False, "SALARIES_EXPENSE", None),
+    ("OVERTIME", "Overtime", "EARNING", "3607", "100", True, True, False, False, False, "SALARIES_EXPENSE", None),
+    ("BONUS", "Bonus (annual payment)", "EARNING", "3605", "100", True, True, False, False, True, "SALARIES_EXPENSE", None),
+    ("COMMISSION", "Commission", "EARNING", "3606", "100", False, True, False, False, False, "SALARIES_EXPENSE", None),
+    ("TRAVEL", "Travel allowance (80% taxable)", "EARNING", "3701", "80", False, True, False, False, False, "SALARIES_EXPENSE", None),
+    ("ALLOWANCE", "Other taxable allowance", "EARNING", "3713", "100", True, True, False, False, False, "SALARIES_EXPENSE", None),
+    ("MED_ER", "Medical aid - employer contribution (fringe benefit)", "FRINGE_BENEFIT", "3810", "100", False, True, False, True, False, "EMPLOYER_CONTRIB_EXPENSE", "MEDICAL_PAYABLE"),
+    ("RET_ER", "Retirement fund - employer contribution (fringe benefit)", "FRINGE_BENEFIT", "3817", "100", False, True, True, False, False, "EMPLOYER_CONTRIB_EXPENSE", "PENSION_PAYABLE"),
+    ("PENSION", "Pension fund - employee contribution", "DEDUCTION", "4001", "0", False, False, True, False, False, None, "PENSION_PAYABLE"),
+    ("PROVIDENT", "Provident fund - employee contribution", "DEDUCTION", "4003", "0", False, False, True, False, False, None, "PENSION_PAYABLE"),
+    ("RA", "Retirement annuity (via payroll)", "DEDUCTION", "4006", "0", False, False, True, False, False, None, "PENSION_PAYABLE"),
+    ("MEDICAL", "Medical aid - employee contribution", "DEDUCTION", "4005", "0", False, False, False, True, False, None, "MEDICAL_PAYABLE"),
+    ("OTHER_DED", "Other deduction (loan repayment, garnishee...)", "DEDUCTION", None, "0", False, False, False, False, False, None, "DEDUCTIONS_PAYABLE"),
+]
+
+# (name, cost code, accumulated code, method, useful life months, reducing %, SARS IN47 years)
+ASSET_CATEGORIES = [
+    ("Computers - laptops and desktops", "1500", "1505", "STRAIGHT_LINE", 36, None, 3),
+    ("Computers - servers and network equipment", "1500", "1505", "STRAIGHT_LINE", 60, None, 5),
+    ("Computer software", "1550", "1555", "STRAIGHT_LINE", 24, None, 2),
+    ("Office furniture and fittings", "1510", "1515", "STRAIGHT_LINE", 72, None, 6),
+    ("Office equipment - electronic", "1520", "1525", "STRAIGHT_LINE", 36, None, 3),
+    ("Office equipment - mechanical", "1520", "1525", "STRAIGHT_LINE", 60, None, 5),
+    ("Cellular phones", "1520", "1525", "STRAIGHT_LINE", 24, None, 2),
+    ("Motor vehicles - passenger", "1530", "1535", "STRAIGHT_LINE", 60, None, 5),
+    ("Leasehold improvements", "1540", "1545", "STRAIGHT_LINE", 60, None, None),
+]
+
+SAMPLE_BANK_ACCOUNTS = [
+    ("Business current account", "1000", "CHEQUE"),
+    ("Call/savings account", "1010", "SAVINGS"),
+    ("Petty cash", "1050", "CASH"),
+    ("Company credit card", "2060", "CREDIT_CARD"),
+]
+
+
+def dec(value: str | None) -> Decimal | None:
+    return None if value is None else Decimal(value)
