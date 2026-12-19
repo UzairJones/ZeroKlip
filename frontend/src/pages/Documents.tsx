@@ -60,7 +60,7 @@ export function DocumentList({ module, docType }: { module: Module; docType: str
       <Card bodyClass="">
         {isLoading ? <Spinner /> : <DataTable rows={data?.items ?? []} onRowClick={(r) => navigate(`/${module}/documents/${r.id}`)}
           columns={[
-            { key: "number", label: "Number", render: (r) => r.number ?? <span className="text-slate-400">draft</span> },
+            { key: "number", label: "Number", render: (r) => r.number ?? <span className="text-slate-500">draft</span> },
             { key: "doc_date", label: "Date", type: "date" },
             ...(payable ? [{ key: "due_date", label: "Due", type: "date" as const }] : []),
             { key: "party_name", label: module === "sales" ? "Customer" : "Supplier" },

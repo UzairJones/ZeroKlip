@@ -111,6 +111,8 @@ def eti_amount(employee: Employee, period_end: date, remuneration: Decimal, hour
         return ZERO
     first_year = months_employed <= 12
     worked = hours if hours and hours > 0 else D(160)
+    if remuneration / worked < tt.minimum_wage_on(period_end):
+        return ZERO   # ETI Act s4: no incentive for a month paid below the minimum wage
     grossed = remuneration * D(160) / worked if worked < 160 else remuneration
     new_bands = period_end >= date(2025, 4, 1)
     low, flat_top, cap = (D(2500), D(5500), D(7500)) if new_bands else (D(2000), D(4500), D(6500))
@@ -203,6 +205,10 @@ def calculate(db: Session, run: PayrollRun, payslip: Payslip) -> Payslip:
         "tax_on_annual_payments": str(money(paye_annual)), "medical_credit_available": str(credit_available),
         "uif_base": str(money(uif_base)), "sdl_base": str(money(sdl_base)),
     }
+    hours = payslip.hours_worked or employee.hours_per_month
+    if employee.eti_eligible and cash > 0 and hours and cash / hours < tt.minimum_wage_on(period_end):
+        payslip.details["eti_note"] = (f"No ETI: R{money(cash / hours)} an hour is below the minimum wage of "
+                                       f"R{tt.minimum_wage_on(period_end)} (ETI Act s4)")
     if payslip.net_pay < 0:
         raise Invalid(f"Net pay for {employee.employee_number} would be negative ({payslip.net_pay}); "
                       "reduce the deductions")
@@ -240,6 +246,7 @@ def _employed_days(employee: Employee, start: date, end: date) -> int:
 def generate(db: Session, actor: Actor, run_id: int) -> PayrollRun:
     """(Re)create payslips for everyone employed in the month, from their recurring pay items."""
     run = _draft_run(db, run_id)
+    run.created_by_id = actor.user_id  # segregation of duties: whoever last changed a draft needs someone else to post it
     start = date(run.period_year, run.period_month, 1)
     end = month_end(run.period_year, run.period_month)
     basic = db.execute(select(PayItem).where(PayItem.code == "BASIC")).scalar_one()
@@ -280,6 +287,7 @@ def update_payslip(db: Session, actor: Actor, payslip_id: int, lines, hours_work
     if payslip is None:
         raise NotFound("Payslip not found")
     run = _draft_run(db, payslip.run_id)
+    run.created_by_id = actor.user_id  # segregation of duties: whoever last changed a draft needs someone else to post it
     payslip.lines.clear()
     db.flush()
     for entry in lines:

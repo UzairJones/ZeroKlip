@@ -27,7 +27,7 @@ export function VatPage() {
   return (
     <div className="space-y-4">
       <PageHeader title="VAT201 returns" subtitle="Calculated from every posted VAT entry. Check it, submit it on SARS eFiling, then mark it submitted here: that locks VAT for the period and moves the balances to VAT control."
-        actions={<Select className="input w-72" value={current ? `${current.period_start}` : ""} onChange={(v) => setSelected(periods.data?.find((p) => p.period_start === v))}
+        actions={<Select label="VAT period" className="input w-72" value={current ? `${current.period_start}` : ""} onChange={(v) => setSelected(periods.data?.find((p) => p.period_start === v))}
           options={(periods.data ?? []).map((p) => ({ value: p.period_start, label: `${fmtDate(p.period_start)} to ${fmtDate(p.period_end)} (${p.status.toLowerCase().replace("_", " ")})` }))} />} />
       {!current || compute.isLoading ? <Spinner /> : compute.data && <>
         <div className="flex flex-wrap items-center gap-3">
@@ -83,7 +83,7 @@ export function IncomeTaxPage() {
   return (
     <div className="space-y-4">
       <PageHeader title="Income tax estimate" subtitle="A working for provisional tax (IRP6) and the ITR14: accounting profit adjusted to taxable income. Confirm it with your tax practitioner."
-        actions={<Select className="input w-40" value={year} onChange={(v) => setYearId(Number(v))} options={years.map((y) => ({ value: y.id, label: y.name }))} />} />
+        actions={<Select label="Financial year" className="input w-40" value={year} onChange={(v) => setYearId(Number(v))} options={years.map((y) => ({ value: y.id, label: y.name }))} />} />
       {estimate.isLoading || !estimate.data ? <Spinner /> : <Card bodyClass=""><ReportTable report={estimate.data} /></Card>}
       <Card title="Tax adjustments (add-backs and deductions not visible in the accounts)" bodyClass="">
         <DataTable rows={adjustments.data ?? []} empty="None. Examples: s18A donations limit, legal fees of a capital nature, prepaid expenses (s23H)." columns={[

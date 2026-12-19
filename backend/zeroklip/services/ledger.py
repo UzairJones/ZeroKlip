@@ -188,6 +188,7 @@ def save_journal(db: Session, actor: Actor, data, journal_id: int | None = None)
             raise NotFound("Journal not found")
         if journal.status != "DRAFT":
             raise Conflict("Only draft journals can be changed")
+        journal.created_by_id = actor.user_id  # segregation of duties: whoever last changed a draft needs someone else to post it
     _check_journal_lines(db, data.lines, data.is_opening_balance)
     journal.journal_date = data.journal_date
     journal.reference = data.reference

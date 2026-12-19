@@ -154,6 +154,10 @@ def allocate(db: Session, actor: Actor, source, target, amount: Decimal, on: dat
     amount = money(amount)
     if amount <= 0:
         raise Invalid("Allocate a positive amount")
+    from zeroklip.services import periods
+
+    # An allocation decides what was owed on its date, so it can't go into a locked month or closed year
+    periods.assert_postable(db, on)
     if role_of(source) != "source" or role_of(target) != "target":
         raise Invalid("Allocate a receipt, payment or credit note against an invoice or refund")
     if not (_is_open(source) and _is_open(target)):
@@ -213,6 +217,12 @@ def unallocate(db: Session, actor: Actor, allocation_id: int, on: date) -> None:
     allocation = db.get(Allocation, allocation_id)
     if allocation is None:
         raise NotFound("Allocation not found")
+    from zeroklip.services import periods
+
+    period = periods.period_for(db, allocation.allocation_date)
+    if period is not None and (period.is_locked or period.fiscal_year.is_closed):
+        raise Conflict(f"This allocation is dated {allocation.allocation_date.isoformat()}, in a locked period; "
+                       "unlock the period first")
     if allocation.fx_gl_transaction_id:
         posting.reverse(db, actor, allocation.fx_gl_transaction_id, reversal_date=max(on, allocation.allocation_date),
                         description="Reversal of exchange difference (allocation removed)")

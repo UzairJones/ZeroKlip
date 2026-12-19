@@ -25,7 +25,10 @@ references, invoice text, SMTP, security policies) are set in the app under **Co
 ## The encryption key
 
 Special personal information (ID, passport, tax and bank account numbers) and the SMTP password are
-encrypted with AES-256-GCM before they are stored. The key is **not** in the database:
+encrypted with AES-256-GCM before they are stored. The SMTP password is never shown again, and changing
+the mail server, port, security or username clears it unless a new password is entered with the change,
+so nobody can send the stored password to another server. Security "None" can't be combined with a
+username and password. The key is **not** in the database:
 
 - `ZEROKLIP_DATA_KEY` (preferred on servers, from a secrets manager or a root-only environment file), or
 - `<data dir>/data.key` (created by `init`, readable only by the service account).

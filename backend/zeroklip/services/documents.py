@@ -99,6 +99,7 @@ def save(db: Session, actor: Actor, doc_type: str, data, doc_id: int | None = No
             raise Conflict("Posted documents cannot be changed; issue a credit note instead")
         if doc_type in NUMBER_ON_CREATE and doc.status in ("CONVERTED",):
             raise Conflict("This document has been converted and can no longer be changed")
+        doc.created_by_id = actor.user_id  # segregation of duties: whoever last changed a draft needs someone else to post it
 
     if sales:
         party = db.get(Customer, data.party_id)

@@ -17,7 +17,7 @@ export function AccountPicker({ value, onChange, className = "input", placeholde
     return order.map((type) => ({ type, accounts: list.filter((a) => a.account_type === type) })).filter((g) => g.accounts.length);
   }, [data, filter]);
   return (
-    <select className={className} value={value ?? ""} onChange={(e) => onChange(toId(e.target.value))} disabled={disabled}>
+    <select aria-label={"Account"} className={className} value={value ?? ""} onChange={(e) => onChange(toId(e.target.value))} disabled={disabled}>
       <option value="">{placeholder}</option>
       {groups.map((g) => (
         <optgroup key={g.type} label={g.type.charAt(0) + g.type.slice(1).toLowerCase()}>
@@ -33,7 +33,7 @@ export function TaxCodePicker({ value, onChange, className = "input", direction,
   const { data = [] } = useTaxCodes();
   const codes = data.filter((t) => !direction || t.direction === direction);
   return (
-    <select className={className} value={value ?? ""} onChange={(e) => onChange(toId(e.target.value))} disabled={disabled}
+    <select aria-label={"VAT code"} className={className} value={value ?? ""} onChange={(e) => onChange(toId(e.target.value))} disabled={disabled}
       title={codes.find((c) => c.id === Number(value))?.description ?? ""}>
       <option value="">{placeholder}</option>
       {codes.map((t) => <option key={t.id} value={t.id}>{t.code} - {t.name}</option>)}
@@ -46,7 +46,7 @@ export function PartyPicker({ kind, value, onChange, className = "input", disabl
   const suppliers = useSuppliers();
   const list = (kind === "customer" ? customers.data : suppliers.data) ?? [];
   return (
-    <select className={className} value={value ?? ""} onChange={(e) => onChange(toId(e.target.value))} disabled={disabled}>
+    <select aria-label={kind === "customer" ? "Customer" : "Supplier"} className={className} value={value ?? ""} onChange={(e) => onChange(toId(e.target.value))} disabled={disabled}>
       <option value="">Choose a {kind}</option>
       {list.filter((p) => p.is_active || p.id === Number(value)).map((p) => (
         <option key={p.id} value={p.id}>{p.name} ({p.code}){p.currency_code !== "ZAR" ? ` - ${p.currency_code}` : ""}</option>
@@ -58,7 +58,7 @@ export function PartyPicker({ kind, value, onChange, className = "input", disabl
 export function BankPicker({ value, onChange, className = "input", disabled, placeholder = "Choose a bank account" }: Base) {
   const { data = [] } = useBanks();
   return (
-    <select className={className} value={value ?? ""} onChange={(e) => onChange(toId(e.target.value))} disabled={disabled}>
+    <select aria-label={"Bank account"} className={className} value={value ?? ""} onChange={(e) => onChange(toId(e.target.value))} disabled={disabled}>
       <option value="">{placeholder}</option>
       {data.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
     </select>
@@ -68,7 +68,7 @@ export function BankPicker({ value, onChange, className = "input", disabled, pla
 export function ItemPicker({ value, onChange, className = "input", disabled }: Base) {
   const { data = [] } = useItems();
   return (
-    <select className={className} value={value ?? ""} onChange={(e) => onChange(toId(e.target.value))} disabled={disabled}>
+    <select aria-label={"Item"} className={className} value={value ?? ""} onChange={(e) => onChange(toId(e.target.value))} disabled={disabled}>
       <option value="">(no item)</option>
       {data.filter((i) => i.is_active).map((i) => <option key={i.id} value={i.id}>{i.code} - {i.name}</option>)}
     </select>
@@ -79,7 +79,7 @@ export function CostCentrePicker({ value, onChange, className = "input", disable
   const { data = [] } = useCostCentres();
   if (!data.length) return null;
   return (
-    <select className={className} value={value ?? ""} onChange={(e) => onChange(toId(e.target.value))} disabled={disabled}>
+    <select aria-label={"Cost centre"} className={className} value={value ?? ""} onChange={(e) => onChange(toId(e.target.value))} disabled={disabled}>
       <option value="">(no cost centre)</option>
       {data.filter((c) => c.is_active).map((c) => <option key={c.id} value={c.id}>{c.code} {c.name}</option>)}
     </select>

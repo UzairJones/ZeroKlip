@@ -25,6 +25,24 @@ def alembic_config(database_url: str) -> Config:
 
 def upgrade(database_url: str) -> None:
     command.upgrade(alembic_config(database_url), "head")
+    ensure_guards(database_url)
+
+
+def ensure_guards(database_url: str) -> None:
+    """(Re)install the triggers that keep the ledger and audit trail append-only.
+
+    Run after every upgrade, so a database that lost them (an old copy, or a doctored backup that was
+    restored) gets them back before anyone can use it."""
+    from sqlalchemy import create_engine
+
+    from zeroklip.db import guards
+
+    engine = create_engine(database_url)
+    try:
+        with engine.begin() as connection:
+            guards.install(connection)
+    finally:
+        engine.dispose()
 
 
 def current_revision(engine: Engine) -> str | None:

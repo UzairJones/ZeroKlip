@@ -45,9 +45,11 @@ Or use your database service's automated, encrypted backups and point-in-time re
    ```
 
    The current database is kept next to it as `finance.before-restore-<time>.db`; the backup's
-   database and attachments are put in place and migrations are applied.
+   database and attachments are put in place, migrations are applied, and the triggers that keep the
+   ledger and audit trail append-only are installed again (so a copy that lost them can't be used to
+   edit posted entries). The restore then checks the audit trail: if it is broken, it says so and exits
+   with code 2. Don't use such a backup until you know why.
 4. Start the service and sign in.
-5. Run `python -m zeroklip verify-audit` to confirm the audit trail is intact.
 
 ## Test your backups
 

@@ -218,7 +218,7 @@ export function Irp5Page() {
   return (
     <div>
       <PageHeader title="IRP5 / EMP501 data" subtitle="Totals per SARS source code for each employee for the tax year, to complete the EMP501 reconciliation and IRP5 certificates on e@syFile / eFiling."
-        actions={<><input className="input w-28" type="number" value={year} onChange={(e) => setYear(Number(e.target.value))} />
+        actions={<><input aria-label="Tax year" className="input w-28" type="number" value={year} onChange={(e) => setYear(Number(e.target.value))} />
           <button className="btn-secondary" onClick={() => downloadFile(`/payroll/irp5?tax_year=${year}&format=csv`)}>CSV</button></>} />
       <Notice>Tax year {year - 1}/{year}: 1 March {year - 1} to the end of February {year}. 3699 = gross remuneration; 4102 PAYE; 4141 UIF; 4142 SDL; 4149 total; 4116 medical credit; 4005 medical contributions (employee + employer).</Notice>
       <Card className="mt-3" bodyClass="">{isLoading ? <Spinner /> : <DataTable dense rows={data ?? []} rowKey={(r) => r.employee_id} columns={[

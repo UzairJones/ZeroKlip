@@ -93,7 +93,7 @@ function LoanDetail({ loan, onClose, canPost }: { loan: any; onClose: () => void
             { key: "capital", label: "Capital", type: "money" }, { key: "closing", label: "Closing", type: "money" }]} />
         </>}
         {tab === "files" && <Attachments entityType="loan" entityId={loan.id} canWrite={canPost} />}
-        <p className="text-xs text-slate-400">Started {fmtDate(loan.start_date)} · {loan.term_months} months</p>
+        <p className="text-xs text-slate-500">Started {fmtDate(loan.start_date)} · {loan.term_months} months</p>
       </div>
     </Modal>
   );

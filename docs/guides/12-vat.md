@@ -64,7 +64,8 @@ The page also:
 3. **Prepare** saves a snapshot of the figures.
 4. Submit the VAT201 on **SARS eFiling** using these figures, and pay.
 5. Back in the app, **Mark as submitted** with the SARS payment reference (PRN). This:
-   - locks VAT for the period, so nothing with VAT can be dated on or before the period end;
+   - locks VAT for the period, so nothing with VAT, and no journal or entry touching a VAT account,
+     can be dated on or before the period end;
    - posts a journal moving the period's output and input VAT into **2220 VAT control (SARS)**.
 6. Record the payment to SARS as a **cashbook payment** to *2220 VAT control*, or the refund as a
    cashbook receipt.

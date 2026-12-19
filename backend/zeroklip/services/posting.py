@@ -115,6 +115,11 @@ def _validate_lines(db: Session, lines: list[Line]) -> dict[int, Account]:
     return accounts
 
 
+# The VAT accounts: once a VAT period is submitted, nothing dated in it may change them, whether through a
+# VAT code or a line straight to the account (the VAT transfer that submission itself posts excepted).
+VAT_ACCOUNT_KEYS = {"VAT_OUTPUT", "VAT_INPUT", "VAT_CONTROL"}
+
+
 def post(
     db: Session,
     actor: Actor,
@@ -131,9 +136,10 @@ def post(
 ) -> GLTransaction:
     period = periods.assert_postable(db, txn_date)
     lines = [l for l in lines if (l.debit or ZERO) != 0 or (l.credit or ZERO) != 0]
-    _validate_lines(db, lines)
+    accounts = _validate_lines(db, lines)
     vat = [v for v in vat if v.base_amount or v.tax_amount]
-    if vat:
+    touches_vat_accounts = any(a.system_key in VAT_ACCOUNT_KEYS for a in accounts.values())
+    if (vat or touches_vat_accounts) and source_type != "vat_transfer":
         company = get_company(db)
         if company.vat_lock_date and txn_date <= company.vat_lock_date:
             raise Invalid(

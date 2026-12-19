@@ -88,7 +88,7 @@ export function Dashboard() {
                   <Tooltip formatter={(v) => fmtMoney(v)} cursor={{ fill: colors.grid, opacity: 0.4 }}
                     contentStyle={{ background: colors.surface, border: `1px solid ${colors.border}`, borderRadius: 6, color: colors.ink }}
                     labelStyle={{ color: colors.ink }} />
-                  <Legend wrapperStyle={{ color: colors.text }} />
+                  <Legend formatter={(value) => <span style={{ color: colors.ink }}>{value}</span>} />
                   <Bar dataKey="income" name="Income" fill={colors.income} radius={[3, 3, 0, 0]} />
                   <Bar dataKey="expenses" name="Expenses" fill={colors.expenses} radius={[3, 3, 0, 0]} />
                 </BarChart>

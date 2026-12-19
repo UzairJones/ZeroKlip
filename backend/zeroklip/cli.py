@@ -160,8 +160,19 @@ def cmd_restore(args) -> int:
 
     dbm.get_engine().dispose()
     schema.restore(settings, Path(args.archive))
-    schema.upgrade(settings.database_url)
+    schema.upgrade(settings.database_url)   # also puts back the append-only triggers
     print("Restored. The previous database was kept next to it with a .before-restore suffix.")
+    from zeroklip.db import init_engine, session_scope
+    from zeroklip.services.audit import verify_chain
+
+    init_engine(settings.database_url)
+    with session_scope(write=False) as db:
+        result = verify_chain(db)
+    if not result["ok"]:
+        print(f"WARNING: the restored audit trail is broken at entry {result['broken_at']}: {result['reason']}. "
+              "This backup may have been altered; investigate before using it.")
+        return 2
+    print(f"Audit trail intact: {result['entries']} entries verified.")
     return 0
 
 

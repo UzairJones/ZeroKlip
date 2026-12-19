@@ -63,7 +63,8 @@ const ROLES_LIGHT = {
 };
 const ROLES_DARK = {
   page: "#15212d", surface: "#1d2d3d", night: "#101a24", "night-deep": "#0c141c", "night-line": "#24384c",
-  accent: "#5980a6", "accent-hover": "#6f94b9", "sun-gold": "#ffe08a", "sun-amber": "#ffb340", "sun-ember": "#f07a2e",
+  // accent: white text on it is 4.9:1 (WCAG AA)
+  accent: "#4d7197", "accent-hover": "#416180", "sun-gold": "#ffe08a", "sun-amber": "#ffb340", "sun-ember": "#f07a2e",
 };
 
 const rgb = (hex) => {

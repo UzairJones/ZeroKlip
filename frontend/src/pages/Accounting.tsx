@@ -81,7 +81,7 @@ export function JournalsPage() {
       <div className="mb-3"><Select className="input w-40" value={status} onChange={setStatus} placeholder="Any status" options={["DRAFT", "POSTED", "REVERSED"].map((s) => ({ value: s, label: titleCase(s) }))} /></div>
       <Card bodyClass="">{isLoading ? <Spinner /> : <DataTable rows={data?.items ?? []} onRowClick={(r) => setJournal({ ...r, lines: r.lines.map((l: any) => ({
         ...l, debit: toNumber(l.debit) ? l.debit : "", credit: toNumber(l.credit) ? l.credit : "", description: l.description ?? "" })) })} columns={[
-        { key: "number", label: "Number", render: (r) => r.number ?? <span className="text-slate-400">draft</span> },
+        { key: "number", label: "Number", render: (r) => r.number ?? <span className="text-slate-500">draft</span> },
         { key: "journal_date", label: "Date", type: "date" }, { key: "reference", label: "Reference" }, { key: "description", label: "Description" },
         { key: "total_debit", label: "Amount", type: "money" }, { key: "status", label: "Status", type: "badge" },
         { key: "is_opening_balance", label: "Opening", type: "bool" },
@@ -176,7 +176,7 @@ export function PeriodsPage() {
     <div className="space-y-4">
       <PageHeader title="Periods and year-end" subtitle="Twelve monthly periods per financial year. Lock a period once its month-end is done; close the year after the annual financial statements are final."
         actions={can("ledger:admin") && <>
-          <input type="date" className="input w-40" value={lockDate} onChange={(e) => setLockDate(e.target.value)} />
+          <input type="date" aria-label="Lock up to date" className="input w-40" value={lockDate} onChange={(e) => setLockDate(e.target.value)} />
           <button className="btn-secondary" disabled={!lockDate} onClick={() => call(() => api.post("/periods/lock-through", { through: lockDate }), "Periods locked")}>Lock up to date</button>
           <button className="btn-primary" onClick={() => {
             const last = years[0]; const next = last ? new Date(new Date(last.end_date).getTime() + 86400000).toISOString().slice(0, 10) : today();
@@ -279,7 +279,7 @@ export function CurrenciesPage() {
         { key: "code", label: "Code" }, { key: "name", label: "Currency" }, { key: "symbol", label: "Symbol" },
         { key: "latest_rate", label: "Latest rate (R)", type: "number", render: (r) => r.latest_rate ? toNumber(r.latest_rate).toFixed(4) : "" },
         { key: "latest_rate_date", label: "Rate date", type: "date" },
-        { key: "is_active", label: "Active", render: (r) => can("ledger:admin") && r.code !== "ZAR" ? <input type="checkbox" checked={r.is_active}
+        { key: "is_active", label: "Active", render: (r) => can("ledger:admin") && r.code !== "ZAR" ? <input type="checkbox" aria-label={`${r.code} active`} checked={r.is_active}
           onChange={async (e) => { await api.patch(`/currencies/${r.code}`, { is_active: e.target.checked }); queryClient.invalidateQueries({ queryKey: ["currencies"] }); }} /> : (r.is_active ? "Yes" : "") },
       ]} /></Card>
     </div>

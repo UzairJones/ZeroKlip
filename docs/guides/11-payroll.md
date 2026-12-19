@@ -130,8 +130,14 @@ From 1 April 2025, for qualifying employees aged **18 to 29** earning less than 
 
 For fewer than 160 hours a month, remuneration is grossed up to 160 hours to find the band and the
 result is scaled back. The ETI reduces the PAYE paid over on the EMP201 (never below nil; any excess
-is shown as carried forward). The ETI scheme ends on 28 February 2029. Paying any employee below the
-minimum wage disqualifies the employer's ETI claim for that month.
+is shown as carried forward). The ETI scheme ends on 28 February 2029.
+
+**Minimum wage.** The ETI Act (s4) allows no incentive for a month in which the employee earned less
+than the minimum wage. ZeroKlip checks the month's pay per hour (pay ÷ hours worked, or the employee's
+normal monthly hours) against the national minimum wage in force at the end of the month, and claims
+no ETI below it; the payslip's details say why. If a sectoral determination or bargaining council sets
+a higher minimum for your industry, that higher figure applies: untick **ETI** for employees paid below
+it.
 
 ## EMP201
 

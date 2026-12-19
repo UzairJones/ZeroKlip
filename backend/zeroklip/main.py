@@ -67,6 +67,11 @@ def create_app(settings: Settings | None = None, *, start_scheduler: bool | None
         log.error("database error: %s", exc.orig)
         return JSONResponse({"detail": "The database is busy; please try again"}, status_code=503)
 
+    @app.exception_handler(OverflowError)
+    async def _overflow(_: Request, exc: OverflowError):
+        # A number too large for the database (e.g. an id of 30 digits in the address): nothing has that id
+        return JSONResponse({"detail": "Not found (the number is out of range)"}, status_code=404)
+
     @app.exception_handler(RequestValidationError)
     async def _validation(_: Request, exc: RequestValidationError):
         problems = []

@@ -338,7 +338,7 @@ export function Layout({ children }: { children?: ReactNode }) {
             <RouterLink to="/" className="text-slate-500 hover:text-slate-800" aria-label="Dashboard"><Icon name="home" className="h-4 w-4" /></RouterLink>
             {crumbs.map((c, i) => (
               <span key={i} className="flex min-w-0 items-center gap-1.5">
-                <Icon name="chevron" className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                <Icon name="chevron" className="h-3.5 w-3.5 shrink-0 text-slate-500" />
                 <span className={`truncate ${i === crumbs.length - 1 ? "font-medium text-slate-900" : "text-slate-500"}`}>{c}</span>
               </span>
             ))}

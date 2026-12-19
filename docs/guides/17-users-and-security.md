@@ -32,13 +32,16 @@ Rules for administrators:
 
 Under **Company settings > Controls and security**, **segregation of duties** means the person who
 **captured** an invoice, payment, cashbook entry, journal or payroll run cannot **post** it: a second
-user must. Use it as soon as two people work in the system. It is the main defence against payment
+user must. Whoever **last changed** a draft counts as its preparer, so an approver who edits a draft
+(for example the amount or the supplier) can no longer post it themselves: someone else must check the
+changed version. Use it as soon as two people work in the system. It is the main defence against payment
 fraud and errors.
 
 ## Passwords and sign-in
 
-- At least 12 characters, mixing character types (or 20+ characters); common passwords and passwords
-  containing your name or email are refused. Passwords are stored as salted bcrypt hashes.
+- At least 12 characters, mixing character types (or 20+ characters); passwords containing your name
+  or email are refused, and so are well-known passwords dressed up with numbers and symbols
+  (`P@ssw0rd2026!`, `Welcome@12345`, `Qwerty123456!`). Passwords are stored as salted bcrypt hashes.
 - Five wrong passwords lock the account for 15 minutes; there is also a limit per IP address.
 - The error message is the same whether the email exists or not.
 - Sessions end after **30 minutes of inactivity** and after **12 hours** at most.

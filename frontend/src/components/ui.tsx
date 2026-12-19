@@ -204,12 +204,14 @@ export function Field({ label, children, help, className = "" }: { label: ReactN
   );
 }
 
-export function Select({ value, onChange, options, placeholder, className = "input", disabled }: {
+export function Select({ value, onChange, options, placeholder, className = "input", disabled, label }: {
   value: string | number | null | undefined; onChange: (value: string) => void;
   options: { value: string | number; label: string }[]; placeholder?: string; className?: string; disabled?: boolean;
+  /** What screen readers announce; defaults to the placeholder (e.g. "Any status"). */
+  label?: string;
 }) {
   return (
-    <select className={className} value={value ?? ""} onChange={(e) => onChange(e.target.value)} disabled={disabled}>
+    <select aria-label={label ?? placeholder} className={className} value={value ?? ""} onChange={(e) => onChange(e.target.value)} disabled={disabled}>
       {placeholder !== undefined && <option value="">{placeholder}</option>}
       {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
     </select>
@@ -230,7 +232,7 @@ export function DateRange({ from, to, onChange }: { from: string; to: string; on
   return (
     <div className="flex items-center gap-2">
       <input type="date" className="input w-36" value={from} onChange={(e) => onChange(e.target.value, to)} aria-label="From" />
-      <span className="text-slate-400">to</span>
+      <span className="text-slate-500">to</span>
       <input type="date" className="input w-36" value={to} onChange={(e) => onChange(from, e.target.value)} aria-label="To" />
     </div>
   );

@@ -145,7 +145,7 @@ export function PartyDetail({ kind }: { kind: Kind }) {
       {tab === "details" && (
         <Card><dl className="grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
           {fields.filter((f) => f.type !== "checkbox").map((f) => (
-            <div key={f.name}><dt className="label">{f.label}</dt><dd>{String(p[f.name] ?? "") || <span className="text-slate-400">-</span>}</dd></div>
+            <div key={f.name}><dt className="label">{f.label}</dt><dd>{String(p[f.name] ?? "") || <span className="text-slate-500">-</span>}</dd></div>
           ))}
           <div><dt className="label">Created</dt><dd>{fmtDate(p.created_at)}</dd></div>
         </dl></Card>

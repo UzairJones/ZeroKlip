@@ -41,6 +41,7 @@ def save(db: Session, actor: Actor, kind: str, data, payment_id: int | None = No
             raise NotFound("Payment not found")
         if payment.status != "DRAFT":
             raise Conflict("Posted payments cannot be changed; reverse them instead")
+        payment.created_by_id = actor.user_id  # segregation of duties: whoever last changed a draft needs someone else to post it
     customer = kind in CUSTOMER_KINDS
     party = db.get(Customer if customer else Supplier, data.party_id)
     if party is None or not party.is_active:

@@ -64,14 +64,17 @@ def test_retirement_deduction_is_capped(db, actor):
 def test_eti_bands_from_april_2025():
     emp = Employee(eti_eligible=True, date_of_birth=date(2003, 5, 1), start_date=date(2026, 6, 1))
     period = date(2026, 9, 30)
-    assert payroll.eti_amount(emp, period, D("2000"), D("160")) == D("1200.00")  # 60% x 2000
-    assert payroll.eti_amount(emp, period, D("4000"), D("160")) == D("1500.00")
+    # R30.23 an hour (the minimum wage from 2 March 2026) for 160 hours is R4 836.80: the flat R1 500 band
+    assert payroll.eti_amount(emp, period, D("4836.80"), D("160")) == D("1500.00")
     assert payroll.eti_amount(emp, period, D("6500"), D("160")) == D("750.00")  # 1500 - 0.75 x 1000
     assert payroll.eti_amount(emp, period, D("7500"), D("160")) == 0
-    # 80 hours: R2 000 grosses up to R4 000 (flat R1 500 band), then x 80/160
-    assert payroll.eti_amount(emp, period, D("2000"), D("80")) == D("750.00")
+    # 80 hours at the minimum wage grosses up to R4 836.80 (R1 500 band), then x 80/160
+    assert payroll.eti_amount(emp, period, D("2418.40"), D("80")) == D("750.00")
     assert payroll.eti_amount(emp, period, D("4000"), D("80")) == 0  # grosses up to R8 000: above the cap
-    assert payroll.eti_amount(emp, date(2027, 9, 30), D("4000"), D("160")) == D("750.00")  # second year
+    assert payroll.eti_amount(emp, date(2027, 9, 30), D("5000"), D("160")) == D("750.00")  # second year
+    # ETI Act s4: nothing for a month paid below the minimum wage (R4 000 / 173.33 h = R23.08 an hour)
+    assert payroll.eti_amount(emp, period, D("4000"), D("173.33")) == 0
+    assert payroll.eti_amount(emp, period, D("2000"), D("160")) == 0
     old = Employee(eti_eligible=True, date_of_birth=date(1990, 1, 1), start_date=date(2026, 6, 1))
     assert payroll.eti_amount(old, period, D("4000"), D("160")) == 0  # over 29
 

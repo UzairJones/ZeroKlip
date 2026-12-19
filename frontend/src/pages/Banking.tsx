@@ -98,7 +98,7 @@ export function CashbookPage() {
       <div className="mb-3 flex gap-2"><BankPicker className="input w-64" value={bank} onChange={setBank} placeholder="All bank accounts" />
         <Select className="input w-36" value={status} onChange={setStatus} placeholder="Any status" options={["DRAFT", "POSTED", "REVERSED"].map((s) => ({ value: s, label: s.toLowerCase() }))} /></div>
       <Card bodyClass="">{isLoading ? <Spinner /> : <DataTable rows={data?.items ?? []} onRowClick={(r) => r.status === "DRAFT" && can("banking:write") ? start(r) : setEntry({ ...r, view: true })} columns={[
-        { key: "number", label: "Number", render: (r) => r.number ?? <span className="text-slate-400">draft</span> },
+        { key: "number", label: "Number", render: (r) => r.number ?? <span className="text-slate-500">draft</span> },
         { key: "entry_date", label: "Date", type: "date" }, { key: "kind", label: "Type", render: (r) => r.kind.toLowerCase() },
         { key: "payee", label: "Payee" }, { key: "description", label: "Description" }, { key: "reference", label: "Reference" },
         { key: "total", label: "Amount", render: (r) => <Money value={r.kind === "PAYMENT" ? `-${r.total}` : r.total} />, className: "num" },

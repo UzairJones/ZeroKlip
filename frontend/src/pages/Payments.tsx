@@ -45,7 +45,7 @@ export function PaymentList({ module }: { module: Module }) {
       </div>
       <Card bodyClass="">
         {isLoading ? <Spinner /> : <DataTable rows={data?.items ?? []} onRowClick={(r) => navigate(`/${module}/payments/${r.id}`)} columns={[
-          { key: "number", label: "Number", render: (r) => r.number ?? <span className="text-slate-400">draft</span> },
+          { key: "number", label: "Number", render: (r) => r.number ?? <span className="text-slate-500">draft</span> },
           { key: "pay_date", label: "Date", type: "date" }, { key: "kind", label: "Type", render: (r) => titleCase(r.kind) },
           { key: "party_name", label: module === "sales" ? "Customer" : "Supplier" }, { key: "reference", label: "Reference" },
           { key: "amount", label: "Amount", type: "money", currency: (r) => r.currency_code },

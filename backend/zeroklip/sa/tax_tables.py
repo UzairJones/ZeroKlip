@@ -134,6 +134,22 @@ ETI_BANDS_FROM_2025_04 = (
 )
 ETI_END_DATE = date(2029, 2, 28)
 NATIONAL_MINIMUM_WAGE_HOURLY = D("30.23")  # from 2 March 2026
+# National minimum wage per hour, by the date it took effect (National Minimum Wage Act). The ETI Act
+# (s4) gives no incentive for a month in which the employee earned less than this.
+NATIONAL_MINIMUM_WAGE = (
+    (date(2024, 3, 1), D("27.58")),
+    (date(2025, 3, 1), D("28.79")),
+    (date(2026, 3, 2), NATIONAL_MINIMUM_WAGE_HOURLY),
+)
+
+
+def minimum_wage_on(day: date) -> Decimal:
+    """The national minimum hourly wage in force on `day` (the earliest known rate before 2024)."""
+    rate = NATIONAL_MINIMUM_WAGE[0][1]
+    for start, amount in NATIONAL_MINIMUM_WAGE:
+        if day >= start:
+            rate = amount
+    return rate
 
 
 def tax_year_for(d: date) -> int:

@@ -99,8 +99,8 @@ export function DepreciationPage() {
     <div className="space-y-4">
       <PageHeader title="Depreciation" subtitle="Run depreciation at each month-end. Months that were missed are caught up automatically." />
       <Card title="Monthly depreciation run" actions={<>
-        <Select className="input w-36" value={period.month} onChange={(v) => setPeriod({ ...period, month: Number(v) })} options={MONTHS.map((m, i) => ({ value: i + 1, label: m }))} />
-        <input className="input w-24" type="number" value={period.year} onChange={(e) => setPeriod({ ...period, year: Number(e.target.value) })} />
+        <Select label="Month" className="input w-36" value={period.month} onChange={(v) => setPeriod({ ...period, month: Number(v) })} options={MONTHS.map((m, i) => ({ value: i + 1, label: m }))} />
+        <input aria-label="Year" className="input w-24" type="number" value={period.year} onChange={(e) => setPeriod({ ...period, year: Number(e.target.value) })} />
         {can("assets:post") && <button className="btn-primary" disabled={!preview.data?.rows?.length} onClick={async () => {
           try { const r = await api.post("/depreciation/run", period); toast.success(`Posted ${fmtMoney(r.total)}`); queryClient.invalidateQueries(); } catch (e) { toast.error(e); } }}>Post depreciation</button>}
       </>} bodyClass="">

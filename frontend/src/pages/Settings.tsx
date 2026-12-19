@@ -43,7 +43,7 @@ const SECTIONS: { title: string; note?: string; fields: FieldDef[] }[] = [
   { title: "Outgoing email (SMTP)", fields: [
     { name: "smtp_host", label: "Server" }, { name: "smtp_port", label: "Port", type: "number" },
     { name: "smtp_security", label: "Security", type: "select", options: [{ value: "starttls", label: "STARTTLS (587)" }, { value: "ssl", label: "SSL/TLS (465)" }, { value: "none", label: "None (local relay only)" }] },
-    { name: "smtp_username", label: "Username" }, { name: "smtp_password", label: "Password (stored encrypted; blank = keep)", type: "password" },
+    { name: "smtp_username", label: "Username" }, { name: "smtp_password", label: "Password (stored encrypted; blank = keep; changing the server, port, security or username clears it)", type: "password" },
     { name: "smtp_from", label: "From address", type: "email" } ] },
 ];
 

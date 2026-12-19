@@ -206,6 +206,15 @@ def update_settings(body: CompanyUpdate, ctx: Ctx = Depends(require("settings:wr
                 continue
             setattr(company, key, value)
             changed.append(key)
+    # The mail password only ever goes to the server it was entered for: changing where mail goes
+    # (server, port, encryption or account) forgets it unless a new one is sent with the change.
+    if {"smtp_host", "smtp_port", "smtp_security", "smtp_username"} & set(changed) and not sent.get("smtp_password"):
+        if company.smtp_password:
+            company.smtp_password = None
+            changed.append("smtp_password (cleared)")
+    if company.smtp_security == "none" and company.smtp_username and company.smtp_password:
+        raise Invalid("Without encryption the mail password would cross the network in clear. "
+                      "Choose STARTTLS or SSL/TLS, or remove the username for a local relay.")
     if "financial_year_end_month" in changed:
         from zeroklip.services.periods import create_year
 

@@ -41,6 +41,7 @@ def save(db: Session, actor: Actor, data, entry_id: int | None = None) -> Cashbo
             raise NotFound("Cashbook entry not found")
         if entry.status != "DRAFT":
             raise Conflict("Posted entries cannot be changed; reverse them instead")
+        entry.created_by_id = actor.user_id  # segregation of duties: whoever last changed a draft needs someone else to post it
         entry.kind = data.kind
         entry.lines.clear()
         db.flush()

@@ -16,6 +16,21 @@ COMMON = {
     "password", "password123", "123456789012", "qwertyuiopas", "letmein12345", "welcome12345",
     "changeme1234", "administrator", "p@ssw0rd1234", "zeroklip", "capetown1234",
 }
+# Words at the heart of most breached passwords. A password whose core (see _core) is one of these, or a
+# keyboard run, is refused however it is decorated: "P@ssw0rd2026!" and "Welcome@12345" both fail.
+COMMON_WORDS = {
+    "password", "passwort", "passw", "pass", "welcome", "qwerty", "qwertyuiop", "asdf", "asdfgh", "zxcvbn",
+    "abc", "abcd", "abcdef", "admin", "administrator", "letmein", "changeme", "default", "login", "secret",
+    "master", "monkey", "dragon", "shadow", "sunshine", "princess", "iloveyou", "trustno", "whatever",
+    "freedom", "football", "soccer", "rugby", "cricket", "baseball", "superman", "batman", "starwars",
+    "hello", "test", "user", "guest", "root", "company", "finance", "account", "accounts", "money",
+    "summer", "winter", "spring", "autumn", "january", "february", "march", "april", "may", "june", "july",
+    "august", "september", "october", "november", "december", "monday", "friday", "computer", "internet",
+    "google", "samsung", "springbok", "springboks", "capetown", "johannesburg", "pretoria", "durban",
+    "southafrica", "mzansi", "zeroklip", "accounting", "payroll", "invoice",
+}
+_LEET = str.maketrans({"@": "a", "4": "a", "$": "s", "5": "s", "0": "o", "3": "e", "1": "i", "!": "i",
+                       "7": "t", "+": "t", "8": "b", "9": "g"})
 MIN_LENGTH = 12
 MAX_LENGTH = 128
 
@@ -48,14 +63,23 @@ def dummy_verify(password: str) -> None:
     verify_password(password, _DUMMY_HASH)
 
 
+def _core(password: str) -> str:
+    """The word inside the decoration: trailing/leading digits and symbols dropped, look-alike characters
+    read as letters, then everything but letters removed."""
+    import re
+
+    middle = re.sub(r"^[^a-zA-Z]+|[^a-zA-Z]+$", "", password)
+    return re.sub(r"[^a-z]", "", middle.lower().translate(_LEET))
+
+
 def password_problem(password: str, email: str | None = None, name: str | None = None) -> str | None:
     if len(password) < MIN_LENGTH:
         return f"Use at least {MIN_LENGTH} characters"
     if len(password) > MAX_LENGTH:
         return f"Use at most {MAX_LENGTH} characters"
     lowered = password.lower()
-    if lowered in COMMON:
-        return "That password is too common"
+    if lowered in COMMON or _core(password) in COMMON_WORDS:
+        return "That password is too common (a well-known word with numbers or symbols added); choose another"
     if len(set(password)) < 5:
         return "Use more different characters"
     classes = sum([
