@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link as RouterLink, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../lib/auth";
 import { useTheme, type ThemeMode } from "../lib/theme";
-import logo from "../assets/logo.svg";
+import { Logo, Wordmark } from "./Brand";
 import { Icon, type IconName } from "./icons";
 
 type NavItem = { label: string; to: string; perm?: string; keywords?: string };
@@ -162,10 +162,10 @@ function SideLink({ item, icon, onNavigate, active, nested }: {
 }) {
   return (
     <NavLink to={item.to} onClick={onNavigate} aria-current={active ? "page" : undefined}
-      className={`group flex items-center gap-2.5 rounded-md py-1.5 text-sm transition ${nested ? "pl-9 pr-2" : "px-2.5"} ${active
+      className={`group flex items-center gap-2.5 rounded-xl py-1.5 text-sm transition ${nested ? "pl-9 pr-2" : "px-2.5"} ${active
         ? "bg-white/10 font-medium text-white shadow-[inset_3px_0_0_0_rgb(var(--c-sun-amber))]"
-        : "text-[#c5cdd4] hover:bg-white/5 hover:text-white"}`}>
-      {icon && <Icon name={icon} className={`h-[18px] w-[18px] shrink-0 ${active ? "text-sun-amber" : "text-[#8da2b6] group-hover:text-white"}`} />}
+        : "text-[#c9ddd1] hover:bg-white/5 hover:text-white"}`}>
+      {icon && <Icon name={icon} className={`h-[18px] w-[18px] shrink-0 ${active ? "text-sun-amber" : "text-[#8fa99a] group-hover:text-white"}`} />}
       <span className="truncate">{item.label}</span>
     </NavLink>
   );
@@ -221,12 +221,12 @@ function Sidebar({ onNavigate }: { onNavigate: () => void }) {
   return (
     <div className="flex h-full flex-col">
       <div className="flex items-center gap-3 px-4 pb-3 pt-4">
-        <img src={logo} alt="" className="h-9 w-9 rounded-md" />
+        <Logo on="dark" className="h-10 w-10 shrink-0" />
         <div className="min-w-0">
           <div className="truncate font-display text-[17px] font-semibold leading-tight text-white">
             {me?.company_name ?? "ZeroKlip"}
           </div>
-          <div className="text-xs text-[#8da2b6]">ZeroKlip</div>
+          <Wordmark on="dark" className="text-[13px]" />
         </div>
       </div>
       <div className="sun-bar mx-4 mb-3 h-0.5 rounded-full opacity-80" />
@@ -234,27 +234,27 @@ function Sidebar({ onNavigate }: { onNavigate: () => void }) {
       <div className="px-3 pb-2">
         <label className="relative block">
           <span className="sr-only">Find a page</span>
-          <Icon name="search" className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8da2b6]" />
+          <Icon name="search" className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8fa99a]" />
           <input ref={searchRef} value={query} onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === "Enter" && results[0]) go(results[0].item.to);
               if (e.key === "Escape") { setQuery(""); (e.target as HTMLInputElement).blur(); }
             }}
             placeholder="Find a page..."
-            className="w-full rounded-md border border-night-line bg-night-deep/60 py-1.5 pl-8 pr-12 text-sm text-white placeholder:text-[#8da2b6] focus:border-brand-400 focus:outline-none focus:ring-1 focus:ring-brand-400" />
-          <kbd className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded border border-night-line px-1.5 text-[10px] text-[#8da2b6]">Ctrl K</kbd>
+            className="w-full rounded-full border border-night-line bg-night-deep/60 py-1.5 pl-8 pr-12 text-sm text-white placeholder:text-[#8fa99a] focus:border-[#3ddc84] focus:outline-none focus:ring-1 focus:ring-[#3ddc84]" />
+          <kbd className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded border border-night-line px-1.5 text-[10px] text-[#8fa99a]">Ctrl K</kbd>
         </label>
       </div>
 
       <nav className="side-scroll min-h-0 flex-1 overflow-y-auto px-3 pb-3" aria-label="Main">
         {words.length > 0 ? (
-          results.length === 0 ? <p className="px-2.5 py-2 text-sm text-[#8da2b6]">No page matches "{query}".</p> : (
+          results.length === 0 ? <p className="px-2.5 py-2 text-sm text-[#8fa99a]">No page matches "{query}".</p> : (
             <ul className="space-y-0.5">{results.map(({ item, section }) => (
               <li key={item.to}>
                 <button type="button" onClick={() => go(item.to)}
-                  className="flex w-full flex-col rounded-md px-2.5 py-1.5 text-left text-sm text-[#e2e7ec] hover:bg-white/10">
+                  className="flex w-full flex-col rounded-md px-2.5 py-1.5 text-left text-sm text-[#ddebe3] hover:bg-white/10">
                   <span>{item.label}</span>
-                  {section && <span className="text-[11px] text-[#8da2b6]">{section}</span>}
+                  {section && <span className="text-[11px] text-[#8fa99a]">{section}</span>}
                 </button>
               </li>))}
             </ul>)
@@ -270,10 +270,10 @@ function Sidebar({ onNavigate }: { onNavigate: () => void }) {
               return (
                 <li key={entry.section}>
                   <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : entry.section)}
-                    className={`group flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-sm transition hover:bg-white/5 ${holdsCurrent ? "text-white" : "text-[#c5cdd4] hover:text-white"}`}>
-                    <Icon name={entry.icon} className={`h-[18px] w-[18px] shrink-0 ${holdsCurrent ? "text-sun-amber" : "text-[#8da2b6] group-hover:text-white"}`} />
+                    className={`group flex w-full items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-sm transition hover:bg-white/5 ${holdsCurrent ? "text-white" : "text-[#c9ddd1] hover:text-white"}`}>
+                    <Icon name={entry.icon} className={`h-[18px] w-[18px] shrink-0 ${holdsCurrent ? "text-sun-amber" : "text-[#8fa99a] group-hover:text-white"}`} />
                     <span className="flex-1 text-left">{entry.section}</span>
-                    <Icon name="chevron" className={`h-4 w-4 text-[#8da2b6] transition-transform ${isOpen ? "rotate-90" : ""}`} />
+                    <Icon name="chevron" className={`h-4 w-4 text-[#8fa99a] transition-transform ${isOpen ? "rotate-90" : ""}`} />
                   </button>
                   {isOpen && (
                     <ul className="mt-0.5 space-y-0.5">{entry.items.map((item) => (
@@ -287,7 +287,7 @@ function Sidebar({ onNavigate }: { onNavigate: () => void }) {
         )}
       </nav>
 
-      <div className="border-t border-night-line px-4 py-3 text-[11px] leading-snug text-[#8da2b6]">
+      <div className="border-t border-night-line px-4 py-3 text-[11px] leading-snug text-[#8fa99a]">
         Times in SAST · amounts in rand · POPIA
       </div>
     </div>

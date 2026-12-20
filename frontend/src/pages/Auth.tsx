@@ -5,14 +5,14 @@ import { useAuth, type Me } from "../lib/auth";
 import { Field, Notice, useToast } from "../components/ui";
 import { Icon } from "../components/icons";
 import { useTheme } from "../lib/theme";
-import logo from "../assets/logo.svg";
+import { Logo, Wordmark } from "../components/Brand";
 
 function ThemeToggle() {
   const { dark, toggle } = useTheme();
   return (
     <button type="button" onClick={toggle} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
       title={dark ? "Light mode" : "Dark mode"}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-md text-[#c5cdd4] hover:bg-white/10 hover:text-white">
+      className="inline-flex h-9 w-9 items-center justify-center rounded-md text-[#c9ddd1] hover:bg-white/10 hover:text-white">
       <Icon name={dark ? "sun" : "moon"} />
     </button>
   );
@@ -26,9 +26,9 @@ function Shell({ title, children }: { title: string; children: ReactNode }) {
         <div className="sun-bar h-1" />
         <div className="border-b border-slate-100 px-6 py-5">
           <div className="flex items-center gap-3">
-            <img src={logo} alt="" className="h-11 w-11 rounded-md" />
+            <Logo className="h-12 w-12" />
             <div>
-              <div className="font-display text-xl font-semibold text-slate-900">ZeroKlip</div>
+              <h1 className="m-0"><Wordmark className="text-[26px]" /><span className="sr-only"> sign-in</span></h1>
               <div className="text-xs text-slate-500">{title}</div>
             </div>
           </div>

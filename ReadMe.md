@@ -72,7 +72,9 @@ For a server that other people use (HTTPS, backups, a service that starts on boo
 - **Company details, logo text and invoice wording** live in the app under *Administration >
   Company settings*: nothing in the code is tied to one business.
 - **Colours** are in [frontend/tailwind.config.js](frontend/tailwind.config.js) (the `brand` ramps and
-  the role colours). The logo is [frontend/src/assets/logo.svg](frontend/src/assets/logo.svg) and the
+  the role colours). The logo is [frontend/src/assets/logo-light.svg](frontend/src/assets/logo-light.svg) (with
+  [logo-dark.svg](frontend/src/assets/logo-dark.svg) for dark backgrounds), the wordmark is in
+  [frontend/src/components/Brand.tsx](frontend/src/components/Brand.tsx), and the
   browser icon is [frontend/public/favicon.svg](frontend/public/favicon.svg). Run `npm run build`
   afterwards.
 - **Chart of accounts, VAT codes and pay items** are seeded on `init` and can be changed in the app.

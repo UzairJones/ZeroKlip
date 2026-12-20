@@ -21,7 +21,7 @@ and sign in with your email address and password.
 
 - **Left menu.** Each area (Sales, Purchases, Banking, Accounting, Payroll and so on) folds
   open when you click it, and only one is open at a time so the menu stays short. The area of
-  the page you are on opens by itself and its icon turns amber.
+  the page you are on opens by itself and its icon turns green.
 - **Find a page.** Type in the box at the top of the menu, or press **Ctrl+K** (or **/**)
   anywhere, then press **Enter** to open the first match. It understands everyday words too:
   `debtors`, `bills`, `paye`, `recon` or `trial balance` all find the right page.

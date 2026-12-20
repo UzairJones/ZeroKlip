@@ -26,7 +26,7 @@ function QuickActions() {
       {actions.map((a) => (
         <Link key={a.to} to={a.to}
           className="card group flex items-center gap-3 px-3 py-2.5 hover:border-brand-300 hover:bg-brand-50">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-brand-100 text-brand-700 group-hover:bg-accent group-hover:text-white">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand-700 group-hover:bg-accent group-hover:text-on-accent">
             <Icon name={a.icon} className="h-[18px] w-[18px]" />
           </span>
           <span className="min-w-0">
@@ -44,7 +44,7 @@ function useChartColors() {
   // Recomputed whenever the theme flips, because the CSS variables change.
   return {
     dark,
-    income: themeColor("brand-600"), expenses: themeColor("sun-amber"), grid: themeColor("slate-200"),
+    income: themeColor("brand-600"), expenses: themeColor("amber-500"), grid: themeColor("slate-200"),
     text: themeColor("slate-500"), surface: themeColor("surface"), border: themeColor("slate-200"), ink: themeColor("slate-900"),
   };
 }

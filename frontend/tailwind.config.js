@@ -2,36 +2,31 @@
 import defaults from "tailwindcss/colors";
 import plugin from "tailwindcss/plugin";
 
-// Theme: steel-blue accent on a light ground, deep-steel "night" for the
-// sidebar and dark mode, and a warm sunrise gradient as the one accent note.
-// To re-brand, change the LIGHT/DARK `brand` ramps and the ROLES colours below.
-//
-// Every colour family the app uses is backed by CSS variables so that the same
-// utility classes (text-slate-500, bg-red-100, ...) read correctly in light and
-// dark mode. Light values for the status families are Tailwind's defaults.
-
+// ZeroKlip brand (the ZeroKlip logo sheet and website design): money green on a soft mint ground, deep
+// forest green for the sidebar and dark mode, with lime and mint as highlights. Headings and figures in
+// Space Grotesk, everything else in Inter. To re-brand, change the LIGHT/DARK ramps and ROLES below.
 const SHADES = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"];
 
 const LIGHT = {
   slate: {
-    50: "#f5f5f8", 100: "#ececef", 200: "#e0e0e4", 300: "#cdcdd2", 400: "#98989b", 500: "#64646a",
-    600: "#555559", 700: "#3a3a3d", 800: "#28282b", 900: "#1d1f20", 950: "#121314",
+    50: "#f3f8f4", 100: "#eaf2ec", 200: "#d9e7de", 300: "#c3d5c9", 400: "#8fa398", 500: "#4b5e54",
+    600: "#3e4f46", 700: "#2c3b33", 800: "#1a2a22", 900: "#0e1f17", 950: "#08130e",
   },
   brand: {
-    50: "#eef6ff", 100: "#d6ebff", 200: "#b5d9fd", 300: "#94bce3", 400: "#7aa0c6", 500: "#5980a6",
-    600: "#4d7197", 700: "#416180", 800: "#2c455d", 900: "#1d2d3d", 950: "#15212d",
+    50: "#f0f9f3", 100: "#e3f4e8", 200: "#c5e9d1", 300: "#9ad8af", 400: "#5fbf85", 500: "#23a063",
+    600: "#0b7a4b", 700: "#0a6b42", 800: "#0b5a38", 900: "#0a3f28", 950: "#08130e",
   },
   red: defaults.red, green: defaults.green, amber: defaults.amber, blue: defaults.blue, purple: defaults.purple,
 };
 
 const DARK = {
   slate: {
-    50: "#23364a", 100: "#283b50", 200: "#30465d", 300: "#3e5670", 400: "#7d90a3", 500: "#a3b1bf",
-    600: "#b8c3ce", 700: "#d0d8e0", 800: "#e2e7ec", 900: "#f5f5f8", 950: "#ffffff",
+    50: "#13261c", 100: "#173022", 200: "#1f3629", 300: "#2a4a38", 400: "#6f8a7c", 500: "#9fb8aa",
+    600: "#b5cabe", 700: "#cbdcd2", 800: "#ddebe3", 900: "#eaf6ef", 950: "#ffffff",
   },
   brand: {
-    50: "#1f3347", 100: "#243b52", 200: "#2c455d", 300: "#416180", 400: "#5980a6", 500: "#7aa0c6",
-    600: "#94bce3", 700: "#b5d9fd", 800: "#d6ebff", 900: "#eef6ff", 950: "#f5faff",
+    50: "#10261a", 100: "#14301f", 200: "#1b4a30", 300: "#1f6b42", 400: "#2ea765", 500: "#3ddc84",
+    600: "#5fe39a", 700: "#7deaae", 800: "#a6f0c2", 900: "#d2f8e1", 950: "#eaf6ef",
   },
   red: {
     50: "#2a1517", 100: "#3b1a1d", 200: "#5c2327", 300: "#8f2f33", 400: "#dc4a4a", 500: "#ef4444",
@@ -58,13 +53,17 @@ const DARK = {
 // Role colours (not ramps): page ground, raised surface, the always-dark
 // sidebar, the solid primary button, and the sunrise gradient.
 const ROLES_LIGHT = {
-  page: "#f2f2f3", surface: "#ffffff", night: "#1d2d3d", "night-deep": "#15212d", "night-line": "#2c455d",
-  accent: "#416180", "accent-hover": "#2c455d", "sun-gold": "#ffd66b", "sun-amber": "#f5a623", "sun-ember": "#e0621f",
+  page: "#f5faf6", surface: "#ffffff", night: "#08130e", "night-deep": "#04120b", "night-line": "#1f3629",
+  // accent: the primary button; on-accent is the text on it (white on #0b7a4b is 5.4:1)
+  accent: "#0b7a4b", "accent-hover": "#0a6b42", "on-accent": "#ffffff",
+  // the highlight gradient (lime to green), also the active menu marker
+  "sun-gold": "#b8f26b", "sun-amber": "#3ddc84", "sun-ember": "#0b7a4b",
 };
 const ROLES_DARK = {
-  page: "#15212d", surface: "#1d2d3d", night: "#101a24", "night-deep": "#0c141c", "night-line": "#24384c",
-  // accent: white text on it is 4.9:1 (WCAG AA)
-  accent: "#4d7197", "accent-hover": "#416180", "sun-gold": "#ffe08a", "sun-amber": "#ffb340", "sun-ember": "#f07a2e",
+  page: "#08130e", surface: "#102019", night: "#050d09", "night-deep": "#030906", "night-line": "#1a2e23",
+  // dark text on bright green, as the website's dark theme does (10:1)
+  accent: "#3ddc84", "accent-hover": "#5fe39a", "on-accent": "#04120b",
+  "sun-gold": "#b8f26b", "sun-amber": "#3ddc84", "sun-ember": "#1f6b42",
 };
 
 const rgb = (hex) => {
@@ -94,8 +93,8 @@ export default {
     extend: {
       colors,
       fontFamily: {
-        sans: ["Barlow", "Segoe UI", "system-ui", "-apple-system", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
-        display: ['"Barlow Condensed"', "Barlow", "Segoe UI", "system-ui", "sans-serif"],
+        sans: ["Inter", "Segoe UI", "system-ui", "-apple-system", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
+        display: ['"Space Grotesk"', "Inter", "Segoe UI", "system-ui", "sans-serif"],
       },
     },
   },
