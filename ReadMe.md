@@ -1,6 +1,6 @@
 # ZeroKlip
 
-Self-hosted accounting for South African small businesses: sales, purchases,
+Free, open-source, self-hosted accounting for South African small businesses: sales, purchases,
 banking, stock, fixed assets, loans, payroll, VAT and income tax in one double-entry ledger, run in
 your web browser. Documents are captured and then posted, periods are locked at month-end, and every
 module reports through one general ledger, the way desktop accounting packages work.
@@ -107,7 +107,7 @@ python -m pytest
 
 ## Disclaimer
 
-This software is provided as is, without warranty of any kind. It is not
+This software is provided as is, without warranty of any kind (see [LICENSE](LICENSE)). It is not
 tax, accounting or legal advice, and the authors are not responsible for your returns, payroll or
 filings.
 
@@ -120,3 +120,7 @@ records to be kept in the Republic unless it authorises otherwise.
 
 Issues and pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). Please report
 security problems privately as described in [SECURITY.md](SECURITY.md), not in a public issue.
+
+## Licence
+
+Copyright 2026 Uzair Jones. Licensed under the [Apache License 2.0](LICENSE).
