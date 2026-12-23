@@ -38,8 +38,10 @@ React 18 + TypeScript + Vite + Tailwind.
 | **Your books** | On that computer, in your Windows profile | On your server |
 
 Both are the same program with the same books, so you can start on the desktop and move to a server later.
-See the [desktop app guide](docs/admin/desktop.md) for installing, building and backing it up. The rest of
-this page is about the web version.
+
+**[Download the desktop app](https://github.com/UzairJones/ZeroKlip/releases/latest)** (choose the file ending in
+`setup.exe`), and see the [desktop app guide](docs/admin/desktop.md) for installing, backing up and building it.
+The rest of this page is about the web version.
 
 ## Requirements
 

@@ -9,11 +9,13 @@ to reach them from other devices.
 
 ## Install and start
 
-1. Run `ZeroKlip-<version>-setup.exe`. It installs for your Windows account only, so it does not ask for
-   an administrator password. (Or unpack `ZeroKlip-<version>-windows.zip` anywhere and start
-   `ZeroKlip.exe`.)
+1. Download `ZeroKlip-<version>-setup.exe` from the
+   [latest release](https://github.com/UzairJones/ZeroKlip/releases/latest) and run it. It installs for your
+   Windows account only, so it does not ask for an administrator password. (Or download
+   `ZeroKlip-<version>-windows.zip`, unpack it anywhere and start `ZeroKlip.exe`.)
 2. Windows may say that it *protected your PC*, because the program is not signed with a paid
-   certificate. If you downloaded it from the ZeroKlip releases page, choose **More info > Run anyway**.
+   certificate. If the file came from that page, choose **More info > Run anyway**. The release notes list each
+   file's SHA-256 checksum, so you can check it with `Get-FileHash` in PowerShell.
 3. The first start asks for your company and your sign-in. This replaces the `init` command.
 4. **Save the encryption key** when it offers to, somewhere other than this computer.
 
