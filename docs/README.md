@@ -4,7 +4,7 @@ ZeroKlip is an open-source accounting system: a double-entry general ledger
 with customers (debtors), suppliers (creditors), banking, stock, fixed assets, loans, payroll,
 VAT and income tax, built for South African companies and close corporations. It works the way
 users of desktop accounting packages expect (documents are captured, then posted; periods are locked at month-end),
-in a web browser.
+in a web browser or in a window of its own on Windows.
 
 These guides are also inside the app under **Guides** in the left menu.
 
@@ -43,6 +43,7 @@ These guides are also inside the app under **Guides** in the left menu.
 ## Administrators
 
 - [Installation](admin/installation.md)
+- [Desktop app for Windows](admin/desktop.md)
 - [Configuration (environment variables)](admin/configuration.md)
 - [Deploying in South Africa](admin/deployment-south-africa.md)
 - [Backup and restore](admin/backup-and-restore.md)

@@ -1,5 +1,8 @@
 # Installation
 
+This page installs the web version. To use ZeroKlip on one Windows computer without Python or commands,
+see [the desktop app](desktop.md).
+
 The system has two parts:
 
 - **backend/**: Python 3.11+ (FastAPI, SQLAlchemy, Alembic). It serves the API and the built web app.

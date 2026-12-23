@@ -30,7 +30,7 @@ where = ["."]
 include = ["zeroklip*"]
 
 [tool.setuptools.package-data]
-zeroklip = ["sa/*.json"]
+zeroklip = ["sa/*.json", "desktop.html"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

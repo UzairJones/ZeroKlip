@@ -25,6 +25,8 @@ deliberately not included.
 Schedule it daily (cron or Windows Task Scheduler) and copy the zip files off the server, to storage
 in South Africa. Suggested rotation: daily for 30 days, month-ends for a year, year-ends for 7 years.
 
+In the [desktop app](desktop.md), use **File > Back up now** instead.
+
 ## PostgreSQL
 
 ```bash

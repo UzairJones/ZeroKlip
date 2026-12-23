@@ -8,6 +8,7 @@ backend/
     config.py            ZEROKLIP_* settings
     main.py              FastAPI app factory, error handlers, middleware
     cli.py               zeroklip command
+    desktop.py           the same app in a native window (first-run set-up in desktop.html)
     db/                  engine/sessions, column types, append-only triggers
     models/              SQLAlchemy models (54 tables)
     services/            business logic: posting, documents, payments, banking, payroll, VAT, reports...
@@ -21,6 +22,7 @@ frontend/
   src/lib                API client (CSRF), auth context, formatting, cached lookups
   src/components         UI kit, data table, generic resource page, pickers
   src/pages              one file per module
+desktop/                 packages desktop.py as a Windows program (PyInstaller, Inno Setup)
 docs/                    these guides (also bundled into the app)
 ```
 

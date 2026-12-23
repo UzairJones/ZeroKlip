@@ -23,3 +23,7 @@ frontend/node_modules/
 Thumbs.db
 .vscode/
 .idea/
+
+# Desktop app builds (desktop/build.ps1)
+desktop/build/
+desktop/dist/

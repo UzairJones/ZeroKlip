@@ -2,7 +2,7 @@
 
 Free, open-source, self-hosted accounting for South African small businesses: sales, purchases,
 banking, stock, fixed assets, loans, payroll, VAT and income tax in one double-entry ledger, run in
-your web browser. Documents are captured and then posted, periods are locked at month-end, and every
+your web browser or as a Windows desktop app. Documents are captured and then posted, periods are locked at month-end, and every
 module reports through one general ledger, the way desktop accounting packages work.
 
 It follows South African rules out of the box (SARS VAT201, PAYE/UIF/SDL/ETI, the Tax Administration
@@ -28,6 +28,18 @@ React 18 + TypeScript + Vite + Tailwind.
 | **Reports** | Trial balance, income statement, balance sheet, cash flow, general ledger, age analyses, sales and purchase analyses, expense trends, budget vs actual, asset register, stock valuation, loans; CSV and print |
 | **POPIA** | Field encryption of ID, tax and bank numbers; masking; data subject requests; security compromise register; subject export; retention-aware anonymisation |
 | **Security** | Roles, MFA, lockout, CSRF, segregation of duties, append-only ledger enforced by database triggers, hash-chained audit trail, strict CSP |
+
+## Two ways to run it
+
+| | Desktop app | Web version |
+|---|---|---|
+| **For** | One person on one Windows computer | Several people, or access from other devices |
+| **Set-up** | Start it and fill in one form: no Python, no commands | Python and a few commands, on a computer or server you run |
+| **Your books** | On that computer, in your Windows profile | On your server |
+
+Both are the same program with the same books, so you can start on the desktop and move to a server later.
+See the [desktop app guide](docs/admin/desktop.md) for installing, building and backing it up. The rest of
+this page is about the web version.
 
 ## Requirements
 
@@ -92,7 +104,8 @@ Everything is documented in [docs/](docs/README.md), and the same guides are in 
   [month-end and year-end](docs/guides/15-month-end-and-year-end.md), [POPIA](docs/guides/16-privacy-popia.md),
   [users and security](docs/guides/17-users-and-security.md)
 - **Compliance**: [South African laws and how the system supports them](docs/compliance/south-africa.md)
-- **Administrators**: [installation](docs/admin/installation.md), [configuration](docs/admin/configuration.md),
+- **Administrators**: [installation](docs/admin/installation.md), [desktop app](docs/admin/desktop.md),
+  [configuration](docs/admin/configuration.md),
   [deploying in South Africa](docs/admin/deployment-south-africa.md), [backup and restore](docs/admin/backup-and-restore.md),
   [updating tax tables](docs/admin/updating-tax-tables.md), [security hardening](docs/admin/security-hardening.md)
 - **Developers**: [architecture](docs/developer/architecture.md), [API and tests](docs/developer/api-and-tests.md)

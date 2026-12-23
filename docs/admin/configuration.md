@@ -5,7 +5,7 @@ references, invoice text, SMTP, security policies) are set in the app under **Co
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `ZEROKLIP_DATA_DIR` | `backend/data` | Folder for the SQLite database, attachments and the key file |
+| `ZEROKLIP_DATA_DIR` | `backend/data`; desktop app: `%LOCALAPPDATA%\ZeroKlip` | Folder for the SQLite database, attachments and the key file |
 | `ZEROKLIP_DATABASE_URL` | `sqlite:///<data dir>/finance.db` | SQLAlchemy URL. PostgreSQL: `postgresql+psycopg://user:pass@host/zeroklip` (install `psycopg[binary]`) |
 | `ZEROKLIP_DATA_KEY` | (none) | Base64 32-byte key for field encryption. If unset, `<data dir>/data.key` is used (created by `init`). Generate with `python -m zeroklip generate-key` |
 | `ZEROKLIP_COOKIE_SECURE` | `true` | Session cookie only over HTTPS. Set `false` **only** for local http testing |

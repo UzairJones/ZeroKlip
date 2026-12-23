@@ -1,0 +1,192 @@
+<!doctype html>
+<!-- Shown by the desktop app before the web app itself: loading, first-run set-up, or a start-up problem.
+     Colours follow frontend/tailwind.config.js. -->
+<html lang="en-ZA" data-state="{{state}}">
+<head>
+<meta charset="utf-8">
+<title>ZeroKlip</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --night: #08130e; --line: rgb(31 54 41 / 0.35);
+    --surface: #ffffff; --text: #0e1f17; --muted: #4b5e54; --border: #c3d5c9; --rule: #eaf2ec;
+    --accent: #0b7a4b; --accent-hover: #0a6b42; --on-accent: #ffffff; --ring: #c5e9d1; --klip: #0b7a4b;
+    --bad: #b91c1c; --bad-bg: #fef2f2; --note-bg: #fffbeb; --note: #78350f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --surface: #0f1e16; --text: #eaf6ef; --muted: #9fb8aa; --border: #2a4a38; --rule: #1f3629;
+      --accent: #3ddc84; --accent-hover: #5fe39a; --on-accent: #08130e; --ring: #1b4a30; --klip: #3ddc84;
+      --bad: #fca5a5; --bad-bg: #2a1517; --note-bg: #2b2110; --note: #fde68a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; padding: 24px 16px; display: flex; align-items: center; justify-content: center;
+    font: 14px/1.5 "Segoe UI", system-ui, sans-serif; color: var(--text);
+    background: linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 32px 32px,
+      linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 32px 32px, var(--night);
+  }
+  main { width: 100%; max-width: 560px; background: var(--surface); border-radius: 16px; overflow: hidden; }
+  .bar { height: 4px; background: linear-gradient(90deg, #b8f26b, #3ddc84, #0b7a4b); }
+  header { display: flex; align-items: center; gap: 12px; padding: 20px 24px; border-bottom: 1px solid var(--rule); }
+  header svg { width: 48px; height: 48px; flex: none; }
+  h1 { margin: 0; font-size: 25px; line-height: 1.1; letter-spacing: -0.03em; }
+  h1 b { color: var(--klip); font-weight: inherit; }
+  header p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+  .body { padding: 20px 24px 24px; }
+  section { display: none; }
+  [data-state="loading"] #loading, [data-state="setup"] #setup, [data-state="done"] #done,
+  [data-state="error"] #error { display: block; }
+  fieldset { border: 0; margin: 0 0 18px; padding: 0; }
+  legend { padding: 0; margin-bottom: 8px; font-weight: 600; font-size: 15px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .wide { grid-column: 1 / -1; }
+  label { display: block; font-size: 13px; color: var(--muted); }
+  label.check { display: flex; align-items: center; gap: 8px; color: var(--text); font-size: 14px; }
+  input:not([type="checkbox"]), select {
+    display: block; width: 100%; height: 36px; margin-top: 4px; padding: 6px 10px; font: inherit; color: var(--text);
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  }
+  input:focus, select:focus { outline: 2px solid var(--ring); border-color: var(--accent); }
+  input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); }
+  small { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; }
+  button {
+    height: 38px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--accent); font: inherit;
+    font-weight: 600; background: var(--accent); color: var(--on-accent); cursor: pointer;
+  }
+  button:hover { background: var(--accent-hover); }
+  button:disabled { opacity: 0.6; cursor: default; }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button.second { background: transparent; color: var(--text); border-color: var(--border); }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .notice { padding: 10px 12px; border-radius: 8px; background: var(--note-bg); color: var(--note); }
+  .problem { padding: 10px 12px; border-radius: 8px; background: var(--bad-bg); color: var(--bad); white-space: pre-wrap;
+    overflow-wrap: anywhere; margin: 0 0 14px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="bar"></div>
+  <header>{{logo}}<div><h1>Zero<b>Klip</b></h1><p id="subtitle"></p></div></header>
+  <div class="body">
+
+    <section id="loading"><p style="margin:0" role="status">Opening your books...</p></section>
+
+    <section id="setup">
+      <form id="form" novalidate>
+        <p id="problem" class="problem" role="alert" hidden></p>
+        <fieldset>
+          <legend>Your company</legend>
+          <div class="grid">
+            <label class="wide">Registered name, as at CIPC
+              <input name="company" maxlength="200" placeholder="Example Trading (Pty) Ltd" autofocus></label>
+            <label class="wide">Financial year ends in
+              <select name="year_end_month">
+                <option value="1">January</option><option value="2" selected>February</option>
+                <option value="3">March</option><option value="4">April</option><option value="5">May</option>
+                <option value="6">June</option><option value="7">July</option><option value="8">August</option>
+                <option value="9">September</option><option value="10">October</option>
+                <option value="11">November</option><option value="12">December</option>
+              </select></label>
+            <label class="check wide"><input type="checkbox" name="vat_registered" id="vat"> Registered for VAT</label>
+            <label data-vat hidden>VAT number
+              <input name="vat_number" maxlength="10" inputmode="numeric" placeholder="4123456789"></label>
+            <label data-vat hidden>VAT category
+              <select name="vat_category">
+                <option value="A">A: two months, odd</option><option value="B" selected>B: two months, even</option>
+                <option value="C">C: monthly</option><option value="D">D: six months (farming)</option>
+                <option value="E">E: yearly</option><option value="F">F: four months</option>
+              </select></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Your sign-in</legend>
+          <div class="grid">
+            <label>Your name <input name="name" maxlength="120" autocomplete="name"></label>
+            <label>Email <input name="email" type="email" maxlength="200" autocomplete="username"></label>
+            <label>Password <input name="password" type="password" maxlength="128" autocomplete="new-password"></label>
+            <label>Repeat the password <input name="repeat" type="password" maxlength="128" autocomplete="new-password"></label>
+          </div>
+          <small>At least 12 characters, mixing upper case, lower case, digits and symbols (or 20 or more characters).
+            You are the administrator: there is nobody who can look this password up for you.</small>
+        </fieldset>
+        <button id="create">Create my books</button>
+      </form>
+    </section>
+
+    <section id="done">
+      <p style="margin-top:0"><strong>Your books are ready.</strong> They are stored on this computer only.</p>
+      <p class="notice">Save a copy of the encryption key now, on a USB stick or in a password manager. ID, tax and bank
+        numbers are encrypted with it. If this computer fails, a backup without the key cannot bring them back.</p>
+      <div class="row">
+        <button type="button" id="save-key">Save the encryption key...</button>
+        <button type="button" id="open" class="second">Open ZeroKlip</button>
+      </div>
+      <p id="saved" role="status" hidden>Key saved. Keep it apart from your backups.</p>
+    </section>
+
+    <section id="error">
+      <p style="margin-top:0"><strong>ZeroKlip could not open your books.</strong> Nothing was deleted.</p>
+      <p class="problem">{{message}}</p>
+    </section>
+  </div>
+</main>
+<script>
+  const root = document.documentElement;
+  const el = (id) => document.getElementById(id);
+  const SUBTITLES = { loading: "Starting", setup: "Set up your books", done: "All set", error: "Start-up problem" };
+
+  function show(state) {
+    root.dataset.state = state;
+    el("subtitle").textContent = SUBTITLES[state];
+  }
+
+  function problem(text) {
+    el("problem").textContent = text || "";
+    el("problem").hidden = !text;
+    if (text) scrollTo({ top: 0 });
+  }
+
+  function busy(on) {
+    el("create").disabled = on;
+    el("create").textContent = on ? "Creating your books..." : "Create my books";
+  }
+
+  el("vat").addEventListener("change", (event) => {
+    document.querySelectorAll("[data-vat]").forEach((node) => { node.hidden = !event.target.checked; });
+  });
+
+  el("form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const data = Object.fromEntries(new FormData(event.target));
+    data.vat_registered = el("vat").checked;
+    problem("");
+    busy(true);
+    try {
+      const result = await window.pywebview.api.setup(data);
+      if (result.error) problem(result.error);
+      else { event.target.reset(); show("done"); el("save-key").focus(); }
+    } catch (error) {
+      problem(String(error.message || error));
+    }
+    busy(false);
+  });
+
+  el("save-key").addEventListener("click", async () => {
+    if (!await window.pywebview.api.save_key()) return;
+    el("saved").hidden = false;
+    el("save-key").classList.add("second");
+    el("open").classList.remove("second");
+  });
+
+  el("open").addEventListener("click", () => {
+    el("open").disabled = true;
+    window.pywebview.api.open_app();
+  });
+
+  show(root.dataset.state);
+</script>
+</body>
+</html>

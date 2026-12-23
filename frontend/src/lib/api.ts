@@ -70,8 +70,18 @@ export function qs(params: Record<string, unknown>): string {
   return text ? `?${text}` : "";
 }
 
-/** Open a PDF (or other GET download) in a new tab; the session cookie goes along. */
+// Present only in the desktop app (backend/zeroklip/desktop.py).
+declare global {
+  interface Window { pywebview?: { api?: { open_file?: (path: string) => void } } }
+}
+
+/** Open a PDF (or other GET download) in a new tab; the session cookie goes along. The desktop app has no
+ *  tabs, and a link would go to the default browser, which is not signed in: it opens its own window. */
 export function openFile(path: string) {
+  if (window.pywebview?.api?.open_file) {
+    window.pywebview.api.open_file(`/api/v1${path}`);
+    return;
+  }
   window.open(`/api/v1${path}`, "_blank", "noopener");
 }
 
