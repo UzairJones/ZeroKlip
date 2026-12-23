@@ -39,11 +39,13 @@ def init_engine(url: str, echo: bool = False) -> Engine:
     global _engine, _factory
     if _engine is not None:
         _engine.dispose()
+    # hide_parameters: an error message is logged, and the values in it can be names, ID numbers or password hashes
     if url.startswith("sqlite"):
-        engine = create_engine(url, echo=echo, connect_args={"check_same_thread": False, "timeout": 15})
+        engine = create_engine(url, echo=echo, hide_parameters=True,
+                               connect_args={"check_same_thread": False, "timeout": 15})
         _configure_sqlite(engine)
     else:
-        engine = create_engine(url, echo=echo, pool_pre_ping=True)
+        engine = create_engine(url, echo=echo, hide_parameters=True, pool_pre_ping=True)
     _engine = engine
     _factory = sessionmaker(bind=engine, expire_on_commit=False, autoflush=True)
     return engine

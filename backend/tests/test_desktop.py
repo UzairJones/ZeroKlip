@@ -8,9 +8,11 @@ import socket
 import sqlite3
 import zipfile
 from pathlib import Path
+from types import SimpleNamespace
 
 import httpx
 import pytest
+from sqlalchemy.exc import IntegrityError
 
 from zeroklip import config, desktop
 from zeroklip.db import get_engine, session_scope
@@ -167,6 +169,52 @@ def test_only_one_instance_per_data_folder(tmp_path):
 ])
 def test_only_the_apps_own_files_open_in_a_window(path, allowed):
     assert desktop.is_app_file(path) is allowed
+
+
+@pytest.mark.parametrize("url, allowed", [
+    ("http://127.0.0.1:47615", True),
+    ("http://127.0.0.1:47615/reports?a=1", True),
+    ("http://127.0.0.1:47999/", False),            # another program's page on this computer
+    ("http://127.0.0.1:476150/", False),
+    ("http://127.0.0.1:47615@attacker.example/", False),
+    ("http://127.0.0.1:47615.attacker.example/", False),
+    ("https://attacker.example/", False),
+    ("file:///C:/page.html", False),
+    ("data:text/html,x", False),
+    ("about:blank", False),
+])
+def test_only_the_apps_own_pages_load_in_its_windows(settings, url, allowed):
+    app = desktop.DesktopApp(settings)
+    assert app._may_load(url) is False  # nothing is served yet
+    app.server = SimpleNamespace(url="http://127.0.0.1:47615")
+    assert app._may_load(url) is allowed
+
+
+def test_the_set_up_page_is_let_in_once(settings):
+    app = desktop.DesktopApp(settings)
+    app.window = SimpleNamespace(load_html=lambda html: None)
+    app._show("setup")
+    assert app._may_load("https://attacker.example/") is False
+    assert app._may_load("data:text/html;charset=utf-8;base64,eA==") is True
+    assert app._may_load("data:text/html;charset=utf-8;base64,eA==") is False
+
+
+def test_only_web_links_leave_for_the_browser(monkeypatch):
+    opened = []
+    monkeypatch.setattr(desktop.webbrowser, "open", opened.append)
+    for url in ("https://www.sars.gov.za/", "http://example.org/", "file:///C:/setup.exe", "ms-settings:about",
+                "about:blank#blocked", "C:\\setup.exe", ""):
+        desktop.open_in_browser(url)
+    assert opened == ["https://www.sars.gov.za/", "http://example.org/"]
+
+
+def test_database_errors_do_not_repeat_personal_details(settings):
+    desktop.prepare(settings)
+    with pytest.raises(IntegrityError) as caught, session_scope() as db:
+        db.add(User(email="secret.person@company.test", full_name="Secret Person", password_hash="HASHVALUE"))
+        db.flush()
+        db.add(User(email="secret.person@company.test", full_name="Secret Person", password_hash="HASHVALUE"))
+    assert not [word for word in ("secret.person", "Secret Person", "HASHVALUE") if word in str(caught.value)]
 
 
 def test_page_escapes_messages(settings):

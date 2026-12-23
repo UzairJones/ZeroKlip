@@ -7,7 +7,8 @@ shown in a native window (WebView2 on Windows). What differs from a server insta
 - the first start asks for the company and the administrator instead of `zeroklip init`. The form talks to
   Python through the window's own bridge, so there is never an unauthenticated set-up address to call;
 - the session cookie is not marked Secure, because the traffic is plain http that never leaves the computer;
-- the database is backed up before a new version upgrades it.
+- the database is backed up before a new version upgrades it;
+- its windows only show ZeroKlip's own pages, because every page in the main one can call that bridge.
 """
 from __future__ import annotations
 
@@ -18,10 +19,12 @@ import socket
 import sys
 import threading
 import time
+import webbrowser
 from datetime import datetime
 from html import escape
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from zeroklip import __version__
 from zeroklip.config import Settings, desktop_data_dir, load_settings
@@ -261,6 +264,20 @@ def is_app_file(path: object) -> bool:
             and "\\" not in path and path.isprintable())
 
 
+def is_own_page(url: str, server_url: str | None) -> bool:
+    """Whether an address belongs to this app's own server."""
+    return server_url is not None and (url == server_url or url.startswith(server_url + "/"))
+
+
+def open_in_browser(url: str) -> None:
+    """Links to other sites open in the user's browser. Anything else, such as a program dropped on the window,
+    would be started by Windows, so it is refused."""
+    if urlsplit(url).scheme in ("http", "https"):
+        webbrowser.open(url)
+    else:
+        log.warning("refused to open a %s: link", urlsplit(url).scheme)
+
+
 class Bridge:
     """What the pages in the window may ask Python to do. Every public method here is callable from them."""
 
@@ -294,6 +311,7 @@ class DesktopApp:
         self.window = None
         self._icon = settings.frontend_dist / "favicon.svg"
         self._opening = threading.Lock()
+        self._showing = False  # set while a page of our own, which has no address, is on its way to the window
 
     def run(self) -> None:
         import webview
@@ -327,10 +345,11 @@ class DesktopApp:
         self.window.events.loaded.wait(20)
         self._enable_browser_keys()
         try:
+            self._keep_to_own_pages(self.window)
             if prepare(self.settings):
                 self.open_app()
             else:
-                self.window.load_html(page("setup", icon=self._icon))
+                self._show("setup")
         except Exception as exc:
             self._failed(exc)
 
@@ -339,7 +358,53 @@ class DesktopApp:
         message = str(exc)
         if not isinstance(exc, StartupProblem):
             message = f"{type(exc).__name__}: {exc}\n\nThe details are in {self.log_file}"
-        self.window.load_html(page("error", message, icon=self._icon))
+        self._show("error", message)
+
+    def _show(self, state: str, message: str = "") -> None:
+        self._showing = True
+        self.window.load_html(page(state, message, icon=self._icon))
+
+    def _may_load(self, url: str) -> bool:
+        if self._showing and url.startswith(("data:text/html", "about:blank")):
+            self._showing = False
+            return True
+        if is_own_page(url, self.server.url if self.server else None):
+            return True
+        parts = urlsplit(url)
+        log.warning("refused to load a page from %s://%s", parts.scheme, parts.netloc)
+        return False
+
+    def _keep_to_own_pages(self, window) -> None:
+        """Never show another site here: it could pass itself off as ZeroKlip, and pywebview gives the bridge to
+        whatever page is in the window. New windows, which is also how WebView2 opens a dropped link or file,
+        go through open_in_browser instead of pywebview's own handler, which opens anything."""
+        if sys.platform != "win32":
+            return
+        from System import Action
+
+        browser = window.native.browser
+        view = browser.webview
+
+        def starting(_, args):
+            args.Cancel = not self._may_load(str(args.Uri))
+
+        def new_window(_, args):
+            args.Handled = True
+            open_in_browser(str(args.Uri))
+
+        def take_new_windows(*_):
+            if view.CoreWebView2 is not None:
+                view.CoreWebView2.NewWindowRequested -= browser.on_new_window_request
+                view.CoreWebView2.NewWindowRequested += new_window
+
+        def attach():
+            view.NavigationStarting += starting
+            if view.CoreWebView2 is None:  # a window just opened; pywebview's own handler for this runs first
+                view.CoreWebView2InitializationCompleted += take_new_windows
+            else:
+                take_new_windows()
+
+        view.Invoke(Action(attach))
 
     def _enable_browser_keys(self) -> None:
         """Right-click copy and paste, Ctrl+F and Ctrl+P, which pywebview turns off outside debug mode."""
@@ -389,7 +454,8 @@ class DesktopApp:
         if self.server is None or not is_app_file(path):
             log.warning("refused to open %r", path)
             return
-        webview.create_window(f"{TITLE} document", self.server.url + path, width=960, height=700)
+        window = webview.create_window(f"{TITLE} document", self.server.url + path, width=960, height=700)
+        self._keep_to_own_pages(window)
 
     def _ready(self) -> bool:
         if self.server is None:
@@ -439,8 +505,6 @@ class DesktopApp:
         if sys.platform == "win32":
             os.startfile(self.settings.data_dir)
         else:
-            import webbrowser
-
             webbrowser.open(self.settings.data_dir.as_uri())
 
     def about(self) -> None:
