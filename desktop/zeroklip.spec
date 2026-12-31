@@ -2,6 +2,7 @@
 # One folder with two programs that share their files:
 #   ZeroKlip.exe      the app, in its own window
 #   zeroklip-cli.exe  the command line (restore a backup, reset a password, check the audit trail)
+import shutil
 import sys
 from pathlib import Path
 
@@ -61,3 +62,5 @@ COLLECT(
     program("app", "ZeroKlip", "ZeroKlip", console=False),
     program("cli", "zeroklip-cli", "ZeroKlip command line", console=True),
     analysis.binaries, analysis.datas, name="ZeroKlip", upx=False)
+# .NET reads its settings next to the program, and PyInstaller puts every other file in a folder below it
+shutil.copy(DESKTOP / "ZeroKlip.exe.config", Path(DISTPATH) / "ZeroKlip")
