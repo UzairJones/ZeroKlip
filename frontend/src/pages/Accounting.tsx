@@ -182,7 +182,7 @@ export function PeriodsPage() {
             const last = years[0]; const next = last ? new Date(new Date(last.end_date).getTime() + 86400000).toISOString().slice(0, 10) : today();
             call(() => api.post("/fiscal-years", { containing: next }), "Financial year created"); }}>Create next year</button></>} />
       {years.map((year) => (
-        <Card key={year.id} title={<span className="flex items-center gap-2">{year.name} <span className="text-xs font-normal text-slate-500">{fmtDate(year.start_date)} to {fmtDate(year.end_date)}</span>
+        <Card key={year.id} title={<span className="flex items-center gap-2"><span>{year.name}</span> <span className="text-xs font-normal text-slate-500">{fmtDate(year.start_date)} to {fmtDate(year.end_date)}</span>
           {year.is_closed && <Badge value="CLOSED" />}</span>}
           actions={can("ledger:admin") && (year.is_closed ? (can("users:manage") &&
             <ConfirmButton label="Re-open year" className="btn-secondary btn-sm" title={`Re-open ${year.name}?`} message="Periods stay locked; unlock only those you need. This is recorded in the audit trail."

@@ -7,6 +7,7 @@ import { fmtDate, fmtMoney, toNumber } from "../lib/format";
 import { Badge, Card, Money, Notice, PageHeader, Spinner, Stat } from "../components/ui";
 import { Icon, type IconName } from "../components/icons";
 import { themeColor, useTheme } from "../lib/theme";
+import { BackupReminder } from "./Phone";
 
 const ACTIONS: { label: string; hint: string; to: string; perm: string; icon: IconName }[] = [
   { label: "New invoice", hint: "Bill a customer", to: "/sales/documents/new?type=INVOICE", perm: "sales:write", icon: "sales" },
@@ -60,6 +61,7 @@ export function Dashboard() {
     <div className="space-y-4">
       <PageHeader title={`Good day, ${me?.full_name.split(" ")[0]}`}
         subtitle={data.year ? `${data.year.name}: ${fmtDate(data.year.start)} to ${fmtDate(data.year.end)}` : undefined} />
+      <BackupReminder />
       {data.limited ? <Notice>Your role covers payroll only. Use the Payroll menu.</Notice> : <>
         {data.alerts?.length > 0 && (
           <div className="space-y-2">{data.alerts.map((a: any, i: number) => (
@@ -107,7 +109,7 @@ export function Dashboard() {
         </div>
         <div className="grid gap-4 lg:grid-cols-2">
           {data.banks && (
-            <Card title="Bank accounts" actions={can("banking:read") && <Link className="link text-xs" to="/banking/accounts">Open</Link>}>
+            <Card title="Bank accounts" bodyClass="card-body overflow-x-auto" actions={can("banking:read") && <Link className="link text-xs" to="/banking/accounts">Open</Link>}>
               <table className="table">
                 <thead><tr><th>Account</th><th className="text-right">Ledger balance</th><th>Reconciled to</th><th>Unmatched</th></tr></thead>
                 <tbody>{data.banks.map((b: any) => (

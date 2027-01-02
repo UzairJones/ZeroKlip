@@ -1,0 +1,39 @@
+ZeroKlip for Android
+Copyright 2026-2027 Uzair Jones
+Licensed under the Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
+The source is at https://github.com/UzairJones/ZeroKlip
+
+It includes work of others. What they ask to be told is here, and the full texts follow below.
+
+Chaquopy, https://chaquo.com/chaquopy, MIT License
+    Copyright (c) 2022 Chaquo Ltd and contributors. It runs Python inside the app.
+
+Python, https://www.python.org, Python Software Foundation License Version 2
+    Copyright (c) 2001 Python Software Foundation. All Rights Reserved.
+    With OpenSSL (Apache License 2.0), SQLite (public domain), libffi (MIT License), bzip2 (bzip2 License) and XZ Utils (public domain).
+
+AndroidX Webkit and the libraries that it needs (AndroidX annotation, arch, collection, core, lifecycle and versionedparcelable),
+https://developer.android.com/jetpack/androidx, Apache License 2.0
+    Copyright The Android Open Source Project. They keep the web view that shows the app's pages off the internet.
+    Parts of Webkit come from Chromium, https://www.chromium.org, BSD License:
+
+    Copyright 2018 The Chromium Authors. Redistribution and use in source and binary forms, with or without modification, are permitted
+    provided that the following conditions are met: Redistributions of source code must retain the above copyright notice, this list of
+    conditions and the following disclaimer. Redistributions in binary form must reproduce the above copyright notice, this list of conditions
+    and the following disclaimer in the documentation and/or other materials provided with the distribution. Neither the name of Google LLC nor
+    the names of its contributors may be used to endorse or promote products derived from this software without specific prior written
+    permission. THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING,
+    BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
+    COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,
+    BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED
+    AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+    OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+Kotlin, https://kotlinlang.org, Apache License 2.0
+    Copyright 2010-2025 JetBrains s.r.o. and Kotlin Programming Language contributors.
+
+JSpecify, https://jspecify.dev, Apache License 2.0
+
+fpdf2, https://py-pdf.github.io/fpdf2, GNU Lesser General Public License 3
+    Makes the PDF documents. It is used unchanged. You may put another version of it in this app: change its line in
+    android/requirements.txt in the source, and build the app as android/README.md says.

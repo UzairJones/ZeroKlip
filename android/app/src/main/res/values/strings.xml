@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">ZeroKlip</string>
+    <string name="back">Back</string>
+    <string name="share">Share</string>
+    <string name="save">Save</string>
+    <string name="saved">Saved</string>
+    <string name="not_saved">It could not be saved there</string>
+    <string name="not_opened">This document could not be opened</string>
+    <string name="not_read">That file could not be read</string>
+    <string name="choose_first">Choose your backup first</string>
+    <string name="confirm">Unlock to set a new password for your books</string>
+    <string name="no_lock">This phone has no screen lock to check who you are. Set one in the phone’s settings, and try again.</string>
+    <string name="no_files_app">This phone has no app to choose a folder with</string>
+    <string name="no_printing">This phone can’t print</string>
+    <string name="no_preview">%1$s\n%2$s\n\nThis kind of file can’t be shown here. Share it with another app, or save it.</string>
+    <plurals name="pages">
+        <item quantity="one">%1$s, %2$d page</item>
+        <item quantity="other">%1$s, %2$d pages</item>
+    </plurals>
+    <string name="old_web_view">ZeroKlip needs a newer “Android System WebView”. That is the part of Android that shows pages inside apps.\n\nUpdate “Android System WebView” or “Chrome” in your phone’s app store, and open ZeroKlip again. Your books are safe.</string>
+</resources>

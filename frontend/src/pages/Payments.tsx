@@ -74,9 +74,9 @@ function OpenItemsAllocator({ module, partyId, sourceKind, amounts, setAmounts }
     queryFn: () => api.get<any[]>(`/${kind}s/${partyId}/open-items`) });
   // A receipt/payment settles invoices (+1 items); a refund settles credits (-1 items).
   const rows = (items.data ?? []).filter((i) => (sourceKind ? i.sign === 1 : i.sign === -1));
-  if (!partyId) return <p className="text-sm text-slate-500">Choose the {kind} to see open items.</p>;
+  if (!partyId) return <p className="p-4 text-sm text-slate-500">Choose the {kind} to see open items.</p>;
   if (items.isLoading) return <Spinner />;
-  if (!rows.length) return <p className="text-sm text-slate-500">No open {sourceKind ? "invoices" : "credits"}; the amount stays unallocated (on account).</p>;
+  if (!rows.length) return <p className="p-4 text-sm text-slate-500">No open {sourceKind ? "invoices" : "credits"}; the amount stays unallocated (on account).</p>;
   return (
     <table className="table">
       <thead><tr><th>Date</th><th>Type</th><th>Number</th><th>Due</th><th className="text-right">Outstanding</th><th className="w-36 text-right">Allocate</th></tr></thead>
@@ -182,7 +182,7 @@ function PaymentEditor({ module, payment }: { module: Module; payment?: any }) {
           <Field label="Notes" className="md:col-span-4"><input className="input" value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} /></Field>
         </div>
       </Card>
-      <Card title="Allocate to" actions={<button className="btn-secondary btn-sm" onClick={autoAllocate}>Auto-allocate (oldest first)</button>} bodyClass="">
+      <Card title="Allocate to" actions={<button className="btn-secondary btn-sm" onClick={autoAllocate}>Auto-allocate (oldest first)</button>} bodyClass="overflow-x-auto">
         <OpenItemsAllocator module={module} partyId={form.party_id} sourceKind={sourceKind} amounts={amounts} setAmounts={setAmounts} />
         <div className="flex justify-end gap-6 border-t border-slate-100 p-3 text-sm">
           <span>Allocated: <b>{fmtMoney(fromCents(allocated), currency)}</b></span>

@@ -1,0 +1,11 @@
+.gradle/
+.kotlin/
+build/
+pages/
+wheels/
+release/
+local.properties
+keystore.properties
+.idea/
+*.iml
+__pycache__/

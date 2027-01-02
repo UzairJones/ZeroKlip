@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link as RouterLink, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../lib/auth";
+import { phone, useLayer } from "../lib/phone";
 import { useTheme, type ThemeMode } from "../lib/theme";
 import { Logo, Wordmark } from "./Brand";
 import { Icon, type IconName } from "./icons";
@@ -69,6 +70,7 @@ export const NAV: NavEntry[] = [
     { label: "Users and roles", to: "/settings/users", perm: "users:manage", keywords: "permissions" },
     { label: "Audit trail", to: "/settings/audit", perm: "audit:read", keywords: "log history" },
     { label: "POPIA (privacy)", to: "/privacy", perm: "privacy:read", keywords: "personal information data subject breach" },
+    ...(phone ? [{ label: "This phone", to: "/phone", perm: "users:manage", keywords: "back up backup encryption key version android" }] : []),
   ] },
   { label: "Guides", to: "/guides", icon: "book", keywords: "help manual how to" },
 ];
@@ -104,6 +106,7 @@ function sectionForPath(pathname: string): string | undefined {
 
 function useClickOutside(open: boolean, close: () => void) {
   const ref = useRef<HTMLDivElement>(null);
+  useLayer(open, close);
   useEffect(() => {
     if (!open) return;
     const onDown = (event: MouseEvent) => { if (ref.current && !ref.current.contains(event.target as Node)) close(); };
@@ -242,7 +245,7 @@ function Sidebar({ onNavigate }: { onNavigate: () => void }) {
             }}
             placeholder="Find a page..."
             className="w-full rounded-full border border-night-line bg-night-deep/60 py-1.5 pl-8 pr-12 text-sm text-white placeholder:text-[#8fa99a] focus:border-[#3ddc84] focus:outline-none focus:ring-1 focus:ring-[#3ddc84]" />
-          <kbd className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded border border-night-line px-1.5 text-[10px] text-[#8fa99a]">Ctrl K</kbd>
+          {!phone && <kbd className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded border border-night-line px-1.5 text-[10px] text-[#8fa99a]">Ctrl K</kbd>}
         </label>
       </div>
 
@@ -319,25 +322,27 @@ export function Layout({ children }: { children?: ReactNode }) {
 
   useEffect(() => { document.title = crumbs.length ? `${crumbs[crumbs.length - 1]} · ZeroKlip` : "ZeroKlip"; }, [crumbs]);
   useEffect(() => { setMenuOpen(false); }, [location.pathname]);
+  useLayer(menuOpen, () => setMenuOpen(false));
 
   const creatable = QUICK_CREATE.filter((q) => can(q.perm));
   const initials = (me?.full_name ?? "?").split(/\s+/).map((p) => p[0]).slice(0, 2).join("").toUpperCase();
 
   return (
     <div className="flex min-h-screen">
-      {menuOpen && <div className="no-print fixed inset-0 z-30 bg-black/50 md:hidden" onClick={() => setMenuOpen(false)} />}
-      <aside className={`no-print fixed inset-y-0 left-0 z-40 w-64 shrink-0 bg-night transition-transform md:sticky md:top-0 md:h-screen md:translate-x-0 ${menuOpen ? "translate-x-0" : "-translate-x-full"}`}>
+      {menuOpen && <button type="button" aria-label="Close menu" className="no-print fixed inset-0 z-30 cursor-default bg-black/50 md:hidden" onClick={() => setMenuOpen(false)} />}
+      {/* With a key, it is made anew when it opens: some web views don't tell screen readers about a part of the page that only comes into view */}
+      <aside key={menuOpen ? "open" : "closed"} className={`no-print fixed inset-y-0 left-0 z-40 w-64 shrink-0 bg-night md:visible md:sticky md:top-0 md:h-screen md:translate-x-0 ${menuOpen ? "slide-in" : "invisible -translate-x-full"}`}>
         <Sidebar onNavigate={() => setMenuOpen(false)} />
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="no-print sticky top-0 z-20 flex items-center gap-3 border-b border-slate-200 bg-surface/90 px-4 py-2 backdrop-blur">
-          <button className="btn-icon md:hidden" onClick={() => setMenuOpen((v) => !v)} aria-label="Open menu">
+          <button className="btn-icon md:hidden" onClick={() => setMenuOpen((v) => !v)} aria-label="Open menu" aria-expanded={menuOpen}>
             <Icon name="menu" />
           </button>
           <nav aria-label="Breadcrumb" className="flex min-w-0 flex-1 items-center gap-1.5 text-sm">
             <RouterLink to="/" className="text-slate-500 hover:text-slate-800" aria-label="Dashboard"><Icon name="home" className="h-4 w-4" /></RouterLink>
             {crumbs.map((c, i) => (
-              <span key={i} className="flex min-w-0 items-center gap-1.5">
+              <span key={i} className={`${i === crumbs.length - 1 ? "flex" : "hidden sm:flex"} min-w-0 items-center gap-1.5`}>
                 <Icon name="chevron" className="h-3.5 w-3.5 shrink-0 text-slate-500" />
                 <span className={`truncate ${i === crumbs.length - 1 ? "font-medium text-slate-900" : "text-slate-500"}`}>{c}</span>
               </span>

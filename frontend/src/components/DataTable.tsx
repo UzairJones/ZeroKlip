@@ -58,7 +58,7 @@ export function DataTable<T = any>({ rows, columns, onRowClick, empty = "Nothing
             <tr key={rowKey ? rowKey(row) : (row as any).id ?? index} onClick={onRowClick ? () => onRowClick(row) : undefined}
               className={onRowClick ? "cursor-pointer" : ""}>
               {columns.map((c) => (
-                <td key={c.key} className={`${c.type === "money" || c.type === "number" ? "num" : ""} ${c.className ?? ""}`}>
+                <td key={c.key} className={`${c.type === "money" || c.type === "number" ? "num" : c.type === "date" ? "whitespace-nowrap" : ""} ${c.className ?? ""}`}>
                   {cellValue(row, c)}
                 </td>
               ))}

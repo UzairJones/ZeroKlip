@@ -20,6 +20,8 @@ import { ReportsPage } from "./pages/Reports";
 import { PrivacyPage } from "./pages/Privacy";
 import { AccountPage, AuditPage, CompanyPage, UsersPage } from "./pages/Settings";
 import { GuidesPage } from "./pages/Guides";
+import { PhonePage } from "./pages/Phone";
+import { phone } from "./lib/phone";
 
 export default function App() {
   const { me, loading } = useAuth();
@@ -82,6 +84,7 @@ export default function App() {
         <Route path="/settings/users" element={<UsersPage />} />
         <Route path="/settings/audit" element={<AuditPage />} />
         <Route path="/account" element={<AccountPage />} />
+        {phone && <Route path="/phone" element={<PhonePage />} />}
         <Route path="/guides" element={<GuidesPage />} />
         <Route path="/guides/:slug" element={<GuidesPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />

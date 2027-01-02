@@ -36,7 +36,7 @@
   .num { @apply whitespace-nowrap text-right tabular-nums; }
   .badge { @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium; }
   .link { @apply text-brand-700 hover:text-brand-900 hover:underline; }
-  .kpi { @apply font-display text-3xl font-bold tracking-tight tabular-nums text-slate-900; }
+  .kpi { @apply font-display text-xl font-bold sm:text-3xl tracking-tight tabular-nums text-slate-900; }
   .muted { @apply text-slate-500; }
   .w-0-col { width: 1%; }
   .sun-bar { background-image: linear-gradient(90deg, rgb(var(--c-sun-gold)), rgb(var(--c-sun-amber)), rgb(var(--c-sun-ember))); }
@@ -46,6 +46,9 @@
 
 /* Sidebar: always on the deep-steel night ground, in both modes. */
 .side-scroll { scrollbar-color: rgb(var(--c-night-line)) transparent; }
+/* On a narrow screen it slides in when it is opened. */
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) { .slide-in { animation: slide-in 0.15s ease-out; } }
+@keyframes slide-in { from { transform: translateX(-100%); } }
 
 /* Select dropdown options inherit the theme in Chromium/Edge */
 select option { background-color: rgb(var(--c-surface)); color: rgb(var(--c-slate-900)); }
@@ -72,6 +75,7 @@ select option { background-color: rgb(var(--c-surface)); color: rgb(var(--c-slat
 @media print {
   :root { color-scheme: light; }
   .no-print { display: none !important; }
+  .min-h-screen { min-height: 0; }      /* or a report of one page ends with an empty one */
   body { background: white; }
   .card { box-shadow: none; border: none; }
 }

@@ -29,9 +29,10 @@ export function GuidesPage() {
   const groups = Array.from(new Set(guides.map((g) => g.group))).sort((a, b) => Object.keys(GROUPS).indexOf(a) - Object.keys(GROUPS).indexOf(b));
   return (
     <div>
-      <PageHeader title="Guides" subtitle="How to run your books in this app, and how it keeps you compliant in South Africa." />
+      <PageHeader title="Guides" subtitle="How to run your books in this app, and how it keeps you compliant in South Africa."
+        actions={slug && <Link className="btn-secondary lg:hidden" to="/guides">All guides</Link>} />
       <div className="grid gap-4 lg:grid-cols-[260px_1fr]">
-        <Card bodyClass="p-3"><nav className="space-y-3 text-sm">{groups.map((group) => (
+        <Card bodyClass="p-3" className={slug ? "hidden lg:block" : ""}><nav className="space-y-3 text-sm">{groups.map((group) => (
           <div key={group}><div className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-500">{GROUPS[group] ?? group}</div>
             <ul className="space-y-0.5">{guides.filter((g) => g.group === group).map((g) => (
               <li key={g.slug}><Link to={`/guides/${g.slug}`} className={`block rounded px-2 py-1 ${g === current ? "bg-brand-50 font-medium text-brand-800" : "text-slate-700 hover:bg-slate-100"}`}>{g.title}</Link></li>))}</ul></div>))}

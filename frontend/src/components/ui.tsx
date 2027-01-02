@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { fmtMoney, titleCase } from "../lib/format";
+import { useLayer } from "../lib/phone";
 
 // ------------------------------------------------------------------ toasts
 
@@ -56,11 +57,11 @@ export function Card({ title, actions, children, className = "", bodyClass = "ca
   title?: ReactNode; actions?: ReactNode; children: ReactNode; className?: string; bodyClass?: string;
 }) {
   return (
-    <div className={`card ${className}`}>
+    <div className={`card min-w-0 ${className}`}>
       {(title || actions) && (
-        <div className="flex items-center justify-between gap-2 border-b border-slate-100 px-4 py-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-4 py-2.5">
           <h2>{title}</h2>
-          <div className="no-print flex items-center gap-2">{actions}</div>
+          <div className="no-print flex flex-wrap items-center gap-2">{actions}</div>
         </div>
       )}
       <div className={bodyClass}>{children}</div>
@@ -140,6 +141,7 @@ export function Tabs({ tabs, active, onChange }: { tabs: { key: string; label: R
 export function Modal({ title, open, onClose, children, footer, wide = false }: {
   title: ReactNode; open: boolean; onClose: () => void; children: ReactNode; footer?: ReactNode; wide?: boolean;
 }) {
+  useLayer(open, onClose);
   useEffect(() => {
     if (!open) return;
     const handler = (event: KeyboardEvent) => event.key === "Escape" && onClose();

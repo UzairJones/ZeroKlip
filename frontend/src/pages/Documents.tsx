@@ -228,7 +228,7 @@ function DocumentEditor({ module, doc, docType, partyId, relatedId }: { module: 
       </Card>
       <Card title="Lines" bodyClass="overflow-x-auto">
         <table className="table min-w-[1000px]">
-          <thead><tr><th className="w-44">Item</th><th>Description</th><th className="w-20 text-right">Qty</th>
+          <thead><tr><th className="w-44">Item</th><th className="min-w-[14rem]">Description</th><th className="w-20 text-right">Qty</th>
             <th className="w-28 text-right">Unit price</th><th className="w-16 text-right">Disc %</th><th className="w-48">VAT code</th>
             <th className="w-52">Account</th><th className="w-28 text-right">Total</th><th className="w-8" /></tr></thead>
           <tbody>{form.lines.map((line: Line, index: number) => (
@@ -338,7 +338,7 @@ function DocumentView({ module, doc }: { module: Module; doc: any }) {
           </dl>
         </Card>
         <Card title="Lines" className="lg:col-span-2" bodyClass="">
-          <table className="table">
+          <div className="overflow-x-auto"><table className="table">
             <thead><tr><th>Description</th><th className="text-right">Qty</th><th className="text-right">Price</th><th>VAT</th><th>Account</th>
               <th className="text-right">Excl.</th><th className="text-right">VAT</th><th className="text-right">Total</th></tr></thead>
             <tbody>{doc.lines.map((l: any) => (
@@ -347,13 +347,25 @@ function DocumentView({ module, doc }: { module: Module; doc: any }) {
                 <td className="num">{fmtMoney(l.subtotal, doc.currency_code)}</td><td className="num">{fmtMoney(l.tax_amount, doc.currency_code)}</td>
                 <td className="num">{fmtMoney(l.total, doc.currency_code)}</td></tr>
             ))}</tbody>
-            <tfoot>
+            <tfoot className="hidden sm:table-footer-group">
               <tr><td colSpan={5} className="text-right text-slate-500">Totals</td><td className="num">{fmtMoney(doc.subtotal, doc.currency_code)}</td>
                 <td className="num">{fmtMoney(doc.tax_total, doc.currency_code)}</td><td className="num font-semibold">{fmtMoney(doc.total, doc.currency_code)}</td></tr>
               {doc.outstanding !== null && doc.outstanding !== undefined && <tr><td colSpan={7} className="text-right text-slate-500">
                 {isInvoice ? "Outstanding" : "Unallocated"}</td><td className="num font-semibold"><Money value={doc.outstanding} currency={doc.currency_code} /></td></tr>}
             </tfoot>
-          </table>
+          </table></div>
+          {/* on a phone the table is wider than the screen, and its totals would be out of sight */}
+          <div className="flex justify-end px-4 py-3 sm:hidden">
+            <table className="text-sm">
+              <tbody>
+                <tr><td className="pr-6 text-slate-500">Total excluding VAT</td><td className="num">{fmtMoney(doc.subtotal, doc.currency_code)}</td></tr>
+                <tr><td className="pr-6 text-slate-500">VAT</td><td className="num">{fmtMoney(doc.tax_total, doc.currency_code)}</td></tr>
+                <tr className="font-semibold"><td className="pr-6">Total</td><td className="num">{fmtMoney(doc.total, doc.currency_code)}</td></tr>
+                {doc.outstanding !== null && doc.outstanding !== undefined && <tr><td className="pr-6 text-slate-500">{isInvoice ? "Outstanding" : "Unallocated"}</td>
+                  <td className="num"><Money value={doc.outstanding} currency={doc.currency_code} /></td></tr>}
+              </tbody>
+            </table>
+          </div>
         </Card>
       </div>
       {doc.allocations?.length > 0 && <Card title="Allocations" bodyClass="">
@@ -405,7 +417,7 @@ function CreditAllocator({ module, doc, onDone }: { module: Module; doc: any; on
   const [amounts, setAmounts] = useState<Record<string, string>>({});
   const targets = (items.data ?? []).filter((i) => i.sign === 1);
   return (
-    <Card title={`Allocate the unallocated ${fmtMoney(doc.outstanding, doc.currency_code)}`} bodyClass="">
+    <Card title={`Allocate the unallocated ${fmtMoney(doc.outstanding, doc.currency_code)}`} bodyClass="overflow-x-auto">
       {targets.length === 0 ? <p className="p-4 text-sm text-slate-500">No open invoices for this {kind}.</p> : (
         <table className="table"><thead><tr><th>Invoice</th><th>Date</th><th className="text-right">Outstanding</th><th className="w-36 text-right">Allocate</th></tr></thead>
           <tbody>{targets.map((t) => (

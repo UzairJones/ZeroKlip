@@ -145,12 +145,12 @@ export function AuditPage() {
           <button className="btn-primary" onClick={async () => { try { setVerify(await api.get("/audit/verify")); } catch (e) { toast.error(e); } }}>Verify integrity</button></>} />
       {verify && <div className="mb-3"><Notice kind={verify.ok ? "success" : "danger"}>{verify.ok ? `Intact: all ${verify.entries} entries verified.`
         : `Broken at entry ${verify.broken_at}: ${verify.reason}. Investigate and report as a security compromise if needed.`}</Notice></div>}
-      <div className="mb-3 flex gap-2">
+      <div className="mb-3 flex flex-wrap gap-2">
         <input className="input w-64" placeholder="Search summary or user" value={q} onChange={(e) => setQ(e.target.value)} />
         <input className="input w-48" placeholder="Record type (e.g. document)" value={entity} onChange={(e) => setEntity(e.target.value)} />
       </div>
       <Card bodyClass="">{isLoading ? <Spinner /> : <DataTable dense rows={data?.items ?? []} columns={[
-        { key: "id", label: "#", type: "number", render: (r) => r.id }, { key: "at", label: "When (SAST)", render: (r) => fmtDateTime(r.at) },
+        { key: "id", label: "#", type: "number", render: (r) => r.id }, { key: "at", label: "When (SAST)", className: "whitespace-nowrap", render: (r) => fmtDateTime(r.at) },
         { key: "user_email", label: "User" }, { key: "ip", label: "IP" }, { key: "action", label: "Action" },
         { key: "entity_type", label: "Record" }, { key: "entity_id", label: "Id" }, { key: "summary", label: "Summary" }]} />}</Card>
       {data && <p className="mt-2 text-xs text-slate-500">{data.total} entries in total.</p>}

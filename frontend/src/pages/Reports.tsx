@@ -35,7 +35,7 @@ export function ReportTable({ report }: { report: Report }) {
             ${row.kind === "total" ? "font-bold" : row.kind === "subtotal" ? "font-semibold" : ""}`}>
             {row.kind === "note" ? <td colSpan={report.columns.length} className="text-xs italic text-slate-600">{row.cells.name ?? row.cells.description}</td>
               : report.columns.map((c, j) => (
-                <td key={c.key} className={`${["money", "number", "percent"].includes(c.type) ? "num" : ""} ${row.kind === "total" ? "border-t-2 border-slate-300" : ""}
+                <td key={c.key} className={`${["money", "number", "percent"].includes(c.type) ? "num" : c.type === "date" ? "whitespace-nowrap" : ""} ${row.kind === "total" ? "border-t-2 border-slate-300" : ""}
                   ${String(row.cells[c.key] ?? "").startsWith("-") && c.type === "money" ? "text-red-700" : ""}`}
                   style={j === 0 && row.indent ? { paddingLeft: `${0.75 + row.indent * 1.25}rem` } : undefined}>
                   {format(row.cells[c.key], c.type)}
@@ -84,7 +84,7 @@ export function ReportsPage() {
         <button className="btn-secondary" onClick={() => downloadFile(`/reports/${key}${qs({ ...params, format: "csv" })}`)}>CSV</button></>} />
       <Card className="no-print"><div className="flex flex-wrap items-end gap-3">
         {definition.params.filter((p: string) => PARAM_LABELS[p]).map((p: string) => (
-          <Field key={p} label={PARAM_LABELS[p]}><input type="date" className="input" value={params[p] ?? (p === "as_at" ? today() : "")}
+          <Field key={p} label={PARAM_LABELS[p]}><input type="date" className="input min-w-36" value={params[p] ?? (p === "as_at" ? today() : "")}
             onChange={(e) => setParams({ ...params, [p]: e.target.value })} /></Field>))}
         {definition.params.includes("compare") && <Checkbox checked={params.compare === "true"} onChange={(v) => setParams({ ...params, compare: v ? "true" : "" })} label="Compare with the previous period" />}
         {definition.params.includes("account_id") && <Field label="Account"><AccountPicker className="input w-72" placeholder="All accounts" value={params.account_id ? Number(params.account_id) : null}

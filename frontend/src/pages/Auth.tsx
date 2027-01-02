@@ -2,7 +2,8 @@ import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import QRCode from "qrcode";
 import { api } from "../lib/api";
 import { useAuth, type Me } from "../lib/auth";
-import { Field, Notice, useToast } from "../components/ui";
+import { phone } from "../lib/phone";
+import { Field, Modal, Notice, useToast } from "../components/ui";
 import { Icon } from "../components/icons";
 import { useTheme } from "../lib/theme";
 import { Logo, Wordmark } from "../components/Brand";
@@ -39,12 +40,44 @@ function Shell({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
+/** In the Android app, whoever can unlock the phone may set a new password. On a computer, zeroklip-cli does this. */
+function Forgotten({ email: known, onClose }: { email: string; onClose: () => void }) {
+  const toast = useToast();
+  const [email, setEmail] = useState(known);
+  const [password, setPassword] = useState("");
+  const [repeat, setRepeat] = useState("");
+  const [error, setError] = useState("");
+  async function submit(event: FormEvent) {
+    event.preventDefault();
+    if (password !== repeat) return setError("The two passwords are not the same.");
+    try {
+      const answer = await phone!.ask<{ done: boolean; error: string | null }>("forgotten", email.trim(), password);
+      if (answer.error) return setError(answer.error);
+      if (answer.done) { toast.success("Your password was changed. Sign in with the new one."); onClose(); }
+    } catch (e) { setError((e as Error).message); }
+  }
+  return (
+    <Modal title="A new password" open onClose={onClose}>
+      <form className="space-y-4" onSubmit={submit}>
+        <p className="text-sm">ZeroKlip asks for the screen lock of this phone first.</p>
+        {error && <Notice kind="danger">{error}</Notice>}
+        <Field label="Email"><input className="input" type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required /></Field>
+        <Field label="New password" help="At least 12 characters, with upper case, lower case, digits and symbols, or 20 or more characters.">
+          <input className="input" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} required /></Field>
+        <Field label="Repeat it"><input className="input" type="password" autoComplete="new-password" value={repeat} onChange={(e) => setRepeat(e.target.value)} required /></Field>
+        <button className="btn-primary w-full">Change the password</button>
+      </form>
+    </Modal>
+  );
+}
+
 export function Login() {
   const { setMe } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [forgotten, setForgotten] = useState(false);
   async function submit(event: FormEvent) {
     event.preventDefault();
     setBusy(true);
@@ -66,9 +99,11 @@ export function Login() {
         <Field label="Password"><input className="input" type="password" autoComplete="current-password" value={password}
           onChange={(e) => setPassword(e.target.value)} required /></Field>
         <button className="btn-primary w-full" disabled={busy}>{busy ? "Signing in..." : "Sign in"}</button>
-        <p className="text-xs text-slate-500">After five wrong passwords the account is locked for 15 minutes. Forgotten your
-          password? Ask an administrator to reset it.</p>
+        <p className="text-xs text-slate-500">After five wrong passwords the account is locked for 15 minutes. {phone
+          ? <button type="button" className="link underline" onClick={() => setForgotten(true)}>Forgotten your password?</button>
+          : "Forgotten your password? Ask an administrator to reset it."}</p>
       </form>
+      {forgotten && <Forgotten email={email} onClose={() => setForgotten(false)} />}
     </Shell>
   );
 }

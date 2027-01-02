@@ -48,7 +48,7 @@ export function VatPage() {
         {compute.data.warnings.map((w: string, i: number) => <Notice key={i} kind="warning">{w}</Notice>)}
         <div className="grid gap-4 lg:grid-cols-2">
           {["output", "input"].map((section) => (
-            <Card key={section} title={section === "output" ? "A. Calculation of output tax" : "B. Calculation of input tax"} bodyClass="">
+            <Card key={section} title={section === "output" ? "A. Calculation of output tax" : "B. Calculation of input tax"} bodyClass="overflow-x-auto">
               <table className="table"><tbody>{compute.data.fields.filter((f: any) => f.section === section).map((f: any) => (
                 <tr key={f.field} className={["13", "19"].includes(f.field) ? "font-semibold" : ""}>
                   <td className="w-12 font-mono text-xs">{f.field}</td><td className="text-xs">{f.label}</td>
