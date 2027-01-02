@@ -1,139 +1,139 @@
 WEBVTT
 
-00:00.717 --> 00:04.440
+00:00.712 --> 00:04.435
 This is ZeroKlip on a phone. It’s the whole bookkeeping program,
 
-00:04.440 --> 00:08.862
+00:04.435 --> 00:08.857
 with every feature of the other versions, and it works without a connection.
 
-00:09.155 --> 00:12.496
+00:09.142 --> 00:12.483
 The company in this video is made up, and so are its books.
 
-00:13.635 --> 00:18.240
+00:13.627 --> 00:18.232
 On your phone, go to the ZeroKlip website, and choose Download for Android.
 
-00:18.523 --> 00:22.546
+00:18.528 --> 00:22.631
 Open the file. Android asks if your browser may install apps.
 
-00:22.546 --> 00:24.657
-Allow it, and go back to finish.
+00:22.631 --> 00:26.868
+Allow it, and choose Install. On an older phone, go back first.
 
-00:24.951 --> 00:30.294
+00:27.161 --> 00:32.504
 On a Huawei phone, Pure mode can stop the installation. Switch it off in the settings,
 
-00:30.294 --> 00:34.768
+00:32.504 --> 00:36.977
 under System and updates, and switch it on again afterwards if you like.
 
-00:35.051 --> 00:37.877
+00:37.261 --> 00:40.086
 ZeroKlip doesn’t need Google services.
 
-00:37.877 --> 00:42.412
+00:40.086 --> 00:44.622
 It runs on Android seven or newer, but not on HarmonyOS five.
 
-00:43.535 --> 00:47.584
+00:45.757 --> 00:49.806
 The first time, you choose between new books, and books that you already have.
 
-00:47.868 --> 00:50.515
+00:50.094 --> 00:52.741
 To bring them, you need two files. A backup,
 
-00:50.515 --> 00:53.042
+00:52.741 --> 00:55.268
 and the encryption key that belongs to it.
 
-00:53.332 --> 00:56.249
+00:55.561 --> 00:58.478
 ZeroKlip checks both before it changes anything.
 
-00:56.544 --> 00:58.548
+00:58.760 --> 01:00.765
 Then you sign in as you did before.
 
-00:59.690 --> 01:01.908
+01:01.894 --> 01:04.111
 The dashboard shows how your business is doing.
 
-01:02.203 --> 01:05.651
+01:04.395 --> 01:07.843
 The menu at the top opens everything else: sales,
 
-01:05.651 --> 01:09.310
+01:07.843 --> 01:11.502
 purchases, banking, stock, payroll, tax and reports.
 
-01:10.446 --> 01:13.394
+01:12.658 --> 01:15.607
 To make an invoice, open Invoices and choose New.
 
-01:13.683 --> 01:18.564
+01:15.896 --> 01:20.777
 Choose the customer, and fill in what you sold. ZeroKlip works out the VAT.
 
-01:18.851 --> 01:21.878
+01:21.063 --> 01:24.089
 Save and post gives it a number and puts it in your books.
 
-01:22.164 --> 01:26.797
+01:24.379 --> 01:29.012
 PDF shows it as your customer will see it. From here you can save it,
 
-01:26.797 --> 01:29.885
+01:29.012 --> 01:32.100
 or share it, for example by email or WhatsApp.
 
-01:31.025 --> 01:35.095
+01:33.243 --> 01:37.313
 Download a statement from your bank, as a CSV or OFX file.
 
-01:35.095 --> 01:38.043
+01:37.313 --> 01:40.260
 Then choose Import statement, and pick it.
 
-01:38.332 --> 01:42.622
+01:40.546 --> 01:44.836
 ZeroKlip shows what it found in the file, before anything goes into your books.
 
-01:42.904 --> 01:47.157
+01:45.141 --> 01:49.393
 Once it’s imported, you match each line with an invoice, or say what it was for.
 
-01:48.297 --> 01:50.877
+01:50.538 --> 01:53.117
 Your books are on this phone and nowhere else.
 
-01:50.877 --> 01:54.073
+01:53.117 --> 01:56.314
 If you lose the phone, only a backup can bring them back.
 
-01:54.365 --> 01:56.750
+01:56.595 --> 01:58.980
 So open This phone, choose Back up now,
 
-01:56.750 --> 02:00.663
+01:58.980 --> 02:02.893
 and save the file away from the phone, such as on your computer.
 
-02:00.953 --> 02:05.334
+02:03.177 --> 02:07.559
 Save the key as well, but somewhere else. Whoever has both can read everything.
 
-02:05.621 --> 02:09.601
+02:07.843 --> 02:11.823
 The dashboard reminds you when your last backup is more than two weeks old.
 
-02:10.746 --> 02:13.827
+02:12.977 --> 02:16.059
 If you forget your password, choose Forgotten your password.
 
-02:14.110 --> 02:16.754
+02:16.344 --> 02:18.988
 Type your email address and a new password.
 
-02:16.754 --> 02:20.013
+02:18.988 --> 02:22.247
 ZeroKlip then asks for the screen lock of your phone.
 
-02:20.304 --> 02:23.711
+02:22.544 --> 02:25.950
 So everyone who can unlock your phone can open your books.
 
-02:23.711 --> 02:25.473
+02:25.950 --> 02:27.712
 Use a lock that only you know.
 
-02:26.603 --> 02:29.332
+02:28.860 --> 02:31.588
 Books on your phone and on your computer are separate.
 
-02:29.332 --> 02:31.252
+02:31.588 --> 02:33.508
 They don’t keep each other up to date.
 
-02:31.543 --> 02:33.387
+02:33.793 --> 02:35.637
 To move them, make a backup on one,
 
-02:33.387 --> 02:35.968
+02:35.637 --> 02:38.218
 and bring it to the other, together with the key.
 
-02:36.251 --> 02:38.486
+02:38.508 --> 02:40.743
 After that, work on only one of them,
 
-02:38.486 --> 02:41.566
+02:40.743 --> 02:43.823
 because changes made on both can’t be put together.
 
-02:41.858 --> 02:45.481
+02:44.110 --> 02:47.732
 If several people work in your books, use the web version instead.
 
-02:46.384 --> 02:47.925
+02:48.643 --> 02:50.184
 That’s ZeroKlip on a phone.
