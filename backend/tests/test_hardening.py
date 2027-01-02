@@ -86,6 +86,21 @@ def test_changing_the_mail_server_forgets_the_password(api):
     assert res.status_code == 422, "a password would be sent without encryption"
 
 
+@pytest.mark.parametrize("security", ["ssl", "starttls", "none"])
+def test_a_mail_server_that_is_not_there_is_said_plainly(security):
+    import socket
+    from types import SimpleNamespace
+
+    from zeroklip.services import mailer
+
+    with socket.create_server(("127.0.0.1", 0)) as server:
+        port = server.getsockname()[1]      # free again after this
+    company = SimpleNamespace(trading_name="Karoo Coffee", legal_name="Karoo Coffee", smtp_from="accounts@company.test", smtp_host="127.0.0.1",
+                              smtp_port=port, smtp_security=security, smtp_username=None, smtp_password=None)
+    with pytest.raises(Invalid, match="could not be reached"):
+        mailer.send(company, "someone@company.test", "Invoice", "Hello", [])
+
+
 def test_out_of_range_ids_answer_404(api):
     assert api.get("/customers/99999999999999999999999").status_code == 404
 

@@ -34,10 +34,13 @@ def send(company: Company, to: str, subject: str, body: str, attachments: list[t
         message.add_attachment(data, maintype=maintype, subtype=subtype, filename=filename)
     port = company.smtp_port or (465 if company.smtp_security == "ssl" else 587)
     context = ssl.create_default_context()
-    if company.smtp_security == "ssl":
-        client = smtplib.SMTP_SSL(company.smtp_host, port, timeout=20, context=context)
-    else:
-        client = smtplib.SMTP(company.smtp_host, port, timeout=20)
+    try:
+        if company.smtp_security == "ssl":
+            client = smtplib.SMTP_SSL(company.smtp_host, port, timeout=20, context=context)
+        else:
+            client = smtplib.SMTP(company.smtp_host, port, timeout=20)
+    except (smtplib.SMTPException, OSError) as exc:
+        raise Invalid(f"The mail server could not be reached: {exc}") from None
     try:
         if company.smtp_security == "starttls":
             client.starttls(context=context)
