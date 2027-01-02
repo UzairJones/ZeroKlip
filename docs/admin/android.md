@@ -19,9 +19,9 @@ reach the same books from a phone and a computer. Books in the Android app and i
 ## Install
 
 1. Download `ZeroKlip-android-<version>.apk` from the [releases page](https://github.com/UzairJones/ZeroKlip/releases) on
-   the phone itself, and open it.
-2. Android asks whether this browser or file manager may install apps. Allow it, and go back. You can switch it off again
-   afterwards.
+   the phone itself, and open it. Some browsers first ask whether you want to keep this type of file.
+2. Android asks whether this browser or file manager may install apps. Allow it, then choose **Install**. On an older phone, go
+   back first, and open the file again if nothing happens. You can switch it off again afterwards.
 3. Your phone may warn that it doesn't know the app, because it isn't from an app store. If the file came from that page, install
    it anyway. The release notes list its SHA-256 checksum.
 4. **On a Huawei phone**, *Pure mode* may stop the installation. Switch it off under **Settings > System & updates > Pure mode**
